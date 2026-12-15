@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+
+const changes = [
+  {
+    category: 'Forwarding & Networking',
+    badge: 'Major',
+    items: [
+      'Added per-server Velocity modern forwarding (NONE, LEGACY, BUNGEEGUARD, MODERN) via config.yml and /servermanager.',
+      'Implemented VelocityForwardingProtocol (velocity:player_info channel, HMAC-SHA256 signed payload, protocol versions 1–4 including 1.19+ key signers).',
+      'Auto-generates 32-byte URL-safe Base64 forwarding.secret if missing.',
+      'Updated Netty BOM to 4.2.22.Final with native Epoll & io_uring transports for linux-x86_64 and linux-aarch_64, plus netty-resolver-dns.',
+    ],
+  },
+  {
+    category: 'In-Game Management & Dialog GUIs',
+    badge: 'New',
+    items: [
+      'Added /servermanager (aliases: sm, srvmanager) with live add, remove, setaddress, motd, restricted, slashserver, info, list, logs, and gui subcommands.',
+      'Added the slashserver module (modules.yml: slashserver.enabled) for /<serverName> shortcut commands with live per-server toggling in /servermanager.',
+      'Added :dialog module implementing Native Minecraft Dialog GUIs for 1.21.6+ clients, with automatic clickable chat GUI fallback for older clients.',
+      'Added /flamecord settings [gui|reload] dynamic Configuration Manager with type validation, comment-preserving YAML writes, .flamecord/backups/ atomic backups, async flamecord-config-io disk I/O, secret redaction, and granular permissions.',
+      'Added per-check AntiBot block statistics to /flamecord stats and extended /flamecord firewall with list, clear, and info subcommands.',
+      'Added ServerManagerActionLog recording server changes and config migrations to .flamecord/servermanager-actions.log.',
+    ],
+  },
+  {
+    category: 'Formatting & Configuration Migration',
+    badge: 'New',
+    items: [
+      'Integrated Kyori Adventure 4.21.0 and MiniMessage across chat, MOTDs, commands, and messages.yml.',
+      'Added automatic, idempotent legacy (&/§ and &#RRGGBB) to MiniMessage conversion with .pre-minimessage.bak backups and <1.16 hex downsampling.',
+      'Added automatic config-version: 3.0 migration across config.yml, waterfall.yml, flamecord.yml, modules.yml, and messages.yml with .pre-3.0.bak backups.',
+      'Modernized all built-in FlameCord messages with crimson/slate MiniMessage styling.',
+    ],
+  },
+  {
+    category: 'Build Infrastructure & Compatibility',
+    badge: 'Platform',
+    items: [
+      'Migrated 100% from Maven to Gradle 9.9.2 with native patch tasks and ShadowJar packaging.',
+      'Compiled with Java 25 toolchain targeting Java 8 bytecode (Java 8 – Java 25+ runtime compatibility).',
+      'Supported Minecraft 1.7.x through 26.3 (ProtocolConstants 4 – 777), including Modern Forge final-field mutation fixes.',
+      'Added Windows trust root support for antibot proxy feeds and fixed shaded Log4j2 metadata & SLF4J 2.0.19 binding.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Changelog — FlameCord 3.0.0"
+  description="Complete verified changelog and release notes for FlameCord 3.0.0."
+>
+  <section class="section">
+    <div class="container changelog-wrap">
+      <div class="changelog-head">
+        <span class="badge badge-accent">Release Notes</span>
+        <h1>FlameCord 3.0.0 Changelog</h1>
+        <p>Verified directly from the FlameCord <code>3.0-newgen</code> source tree and commit history.</p>
+      </div>
+
+      <div class="changelog-list">
+        {changes.map((group) => (
+          <section class="card changelog-card">
+            <div class="changelog-card-head">
+              <h2>{group.category}</h2>
+              <span class="badge badge-info">{group.badge}</span>
+            </div>
+            <ul>
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <div class="changelog-footer">
+        <a href="/docs/migration" class="btn btn-primary">Read 2.x → 3.0.0 Migration Guide</a>
+        <a href={SITE.links.discord} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Join Discord</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .changelog-wrap {
+    max-width: 920px;
+  }
+  .changelog-head {
+    margin-bottom: 2.25rem;
+  }
+  .changelog-head h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 0.6rem 0 0.5rem;
+  }
+  .changelog-head p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .changelog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .changelog-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+  .changelog-card-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .changelog-card ul {
+    margin: 0;
+    padding-left: 1.3rem;
+    color: var(--text-secondary);
+  }
+  .changelog-card li {
+    margin-bottom: 0.45rem;
+  }
+  .changelog-footer {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+</style>

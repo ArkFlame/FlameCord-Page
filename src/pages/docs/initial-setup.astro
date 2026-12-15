@@ -1,0 +1,58 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'first-boot', text: 'First Boot Generated Files' },
+  { depth: 2, slug: 'configure-listeners', text: 'Configure Listeners & Servers' },
+  { depth: 2, slug: 'live-server-add', text: 'Adding Servers Live In-Game' },
+];
+
+const configSnippet = `config-version: 3.0
+online_mode: true
+forwarding:
+  default-mode: MODERN
+  default-secret-file: forwarding.secret
+listeners:
+  - host: 0.0.0.0:25565
+    motd: '<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Proxy Server</#F1F5F9>'
+    priorities:
+      - lobby
+servers:
+  lobby:
+    motd: '<#F1F5F9>Lobby Server</#F1F5F9>'
+    address: 127.0.0.1:25566
+    restricted: false
+    forwarding:
+      mode: MODERN`;
+---
+
+<DocsLayout
+  title="Initial Setup"
+  description="Configure listeners, backend servers, forwarding.secret, and admin permissions after your first FlameCord 3.0.0 boot."
+  headings={headings}
+>
+  <h2 id="first-boot">First Boot Generated Files</h2>
+  <p>On first startup, FlameCord 3.0.0 automatically generates:</p>
+  <ul>
+    <li><code>config.yml</code> — Core proxy, listeners, backend servers, and forwarding modes.</li>
+    <li><code>flamecord.yml</code> — 12-layer AntiBot, Custom MOTD, Maintenance, Load Balancer, and Logger.</li>
+    <li><code>waterfall.yml</code> — DNS resolver, tab throttling, and plugin channel limits.</li>
+    <li><code>modules.yml</code> — Built-in BungeeCord command modules.</li>
+    <li><code>messages.yml</code> — MiniMessage-formatted proxy and AntiBot messages.</li>
+    <li><code>forwarding.secret</code> — Auto-generated 32-byte URL-safe Base64 secret for Velocity <code>MODERN</code> and <code>BUNGEEGUARD</code> forwarding.</li>
+  </ul>
+
+  <h2 id="configure-listeners">Configure Listeners &amp; Servers</h2>
+  <p>Update <code>listeners[0].host</code> to your public proxy port (usually <code>0.0.0.0:25565</code>) and point <code>servers</code> to your backend instances (running on localhost or a private/firewalled network):</p>
+  <CodeBlock code={configSnippet} lang="yaml" filename="config.yml" />
+
+  <div class="callout callout-warning">
+    <div class="callout-title">Always Firewall Backend Ports</div>
+    <p style="margin:0;">Ensure backend servers are not directly reachable from the public internet—especially if using <code>LEGACY</code> forwarding. See <a href="/docs/backend-configuration">Backend Server Setup</a>.</p>
+  </div>
+
+  <h2 id="live-server-add">Adding Servers Live In-Game</h2>
+  <p>With <code>flamecord.servermanager</code> permission, you can add or edit backend servers live without restarting:</p>
+  <CodeBlock code="/servermanager add survival 127.0.0.1 25567 MODERN" lang="text" filename="In-Game / Console" />
+</DocsLayout>

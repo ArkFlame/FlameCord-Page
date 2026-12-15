@@ -1,0 +1,54 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'checks', text: 'The 12 AntiBot Checks' },
+  { depth: 2, slug: 'firewall', text: 'Linux ipset & iptables Firewall' },
+  { depth: 2, slug: 'limbo', text: 'Limbo Map-Art CAPTCHA' },
+  { depth: 2, slug: 'commands', text: 'Live AntiBot Commands' },
+];
+
+const antibotCmds = `/flamecord stats
+/flamecord lockdown start
+/flamecord lockdown stop
+/flamecord whitelist add <ip|name>
+/flamecord firewall add <ip>
+/flamecord firewall remove <ip>
+/flamecord firewall list
+/flamecord firewall info <ip>
+/flamecord firewall clear
+/flamecord accounts clear <ip>`;
+---
+
+<DocsLayout
+  title="AntiBot & Security Systems"
+  description="Complete guide to FlameCord 3.0.0's 12-layer AntiBot engine, Limbo CAPTCHA, ProxyCheck feeds, and Linux ipset firewall."
+  headings={headings}
+>
+  <h2 id="checks">The 12 AntiBot Checks</h2>
+  <p>Configured under <code>antibot.*</code> in <a href="/docs/configuration/flamecord-yml"><code>flamecord.yml</code></a>, FlameCord's <code>CheckManager</code> runs 12 specialized defense layers:</p>
+  <ol>
+    <li><strong>AccountsCheck:</strong> Limits unique usernames per IP (default: <code>3</code>).</li>
+    <li><strong>CountryCheck:</strong> Blocks or allows countries using <code>GeoLite2-Country.mmdb</code>.</li>
+    <li><strong>FastChatCheck:</strong> Blocks rapid chat spam (<code>time: 1000</code> ms) and repeated messages/commands.</li>
+    <li><strong>LatencyCheck:</strong> Filters abnormally high latency connections (default: <code>900</code> ms).</li>
+    <li><strong>LimboCheck:</strong> Sends suspicious connections to a virtual limbo world with a generated map-art CAPTCHA.</li>
+    <li><strong>LockdownCheck:</strong> Automatically locks new joins when connection rate exceeds <code>period-limit: 4</code> in <code>5000</code> ms.</li>
+    <li><strong>NicknameCheck:</strong> Blocks known bot-client username patterns (<code>mcstorm</code>, <code>mcdown</code>, <code>mcbot</code>, etc.).</li>
+    <li><strong>PacketsCheck:</strong> Violation-level scoring (<code>vls-per-byte: 0.0017</code>, <code>vls-per-packet: 0.01</code>, cancel at <code>25</code>, kick at <code>100</code>).</li>
+    <li><strong>PasswordCheck:</strong> Blocks botnets reusing identical <code>/login</code> or <code>/register</code> passwords.</li>
+    <li><strong>RatelimitCheck:</strong> Caps connections/sec (<code>3</code>) and pings/sec (<code>8</code>) per IP.</li>
+    <li><strong>ReconnectCheck:</strong> Requires new players to reconnect (<code>attempts: 2</code>, <code>1000–15000</code> ms) with Geyser bypass.</li>
+    <li><strong>ProxyCheck:</strong> Fetches 36+ VPN/proxy/Tor IP &amp; CIDR feeds (plus optional <code>online-check</code>).</li>
+  </ol>
+
+  <h2 id="firewall">Linux ipset &amp; iptables Firewall</h2>
+  <p>When <code>antibot.firewall.enabled: true</code> and <code>antibot.firewall.ipset: true</code>, FlameCord installs <code>ipset</code> + <code>iptables</code>/<code>ip6tables</code> <code>raw PREROUTING</code> DROP rules so blocked IPs are dropped at the kernel level before reaching Netty.</p>
+
+  <h2 id="limbo">Limbo Map-Art CAPTCHA</h2>
+  <p><code>LimboFilter</code> generates 100+ randomized map-art CAPTCHAs using configurable fonts, sizes, and interference lines. Verified IPs and usernames persist across restarts in <code>./flamecord/limbo-ips.txt</code> and <code>./flamecord/limbo-names.txt</code>.</p>
+
+  <h2 id="commands">Live AntiBot Commands</h2>
+  <CodeBlock code={antibotCmds} lang="text" filename="AntiBot Administration" />
+</DocsLayout>

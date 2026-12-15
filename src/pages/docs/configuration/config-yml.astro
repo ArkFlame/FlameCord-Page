@@ -1,0 +1,72 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import ConfigReferenceTable from '@/components/ConfigReferenceTable.astro';
+import { getConfigOptions } from '@/data/config-docs';
+
+const options = getConfigOptions('config.yml');
+
+const headings = [
+  { depth: 2, slug: 'options', text: 'All config.yml Options' },
+  { depth: 2, slug: 'example', text: 'Complete config.yml Example' },
+];
+
+const exampleYaml = `config-version: 3.0
+timeout: 17000
+online_mode: true
+enforce_secure_profile: false
+log_commands: false
+log_pings: true
+remote_ping_cache: -1
+player_limit: -1
+server_connect_timeout: 5000
+remote_ping_timeout: 5000
+connection_throttle: 4000
+connection_throttle_limit: 3
+ip_forward: false
+forwarding:
+  default-mode: MODERN
+  default-secret-file: forwarding.secret
+network_compression_threshold: 256
+prevent_proxy_connections: false
+forge_support: true
+reject_transfers: false
+max_packets_per_second: 4096
+max_packets_data_per_second: 33554432
+disabled_commands:
+  - disabledcommandhere
+listeners:
+  - host: 0.0.0.0:25565
+    motd: '<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Proxy Server</#F1F5F9>'
+    max_players: 100
+    tab_size: 60
+    tab_list: GLOBAL_PING
+    ping_passthrough: false
+    force_default_server: false
+    bind_local_address: true
+    proxy_protocol: false
+    query_enabled: false
+    query_port: 25577
+    priorities:
+      - lobby
+servers:
+  lobby:
+    motd: '<#F1F5F9>Lobby</#F1F5F9>'
+    address: 127.0.0.1:25566
+    restricted: false
+    forwarding:
+      mode: MODERN
+      secret-file: forwarding.secret`;
+---
+
+<DocsLayout
+  title="config.yml Reference"
+  description="Complete reference for config.yml in FlameCord 3.0.0, including listeners, backend servers, and per-server Velocity forwarding."
+  headings={headings}
+>
+  <h2 id="options">All config.yml Options</h2>
+  <ConfigReferenceTable options={options} filterId="cfg-config-yml" />
+
+  <h2 id="example">Complete config.yml Example</h2>
+  <CodeBlock code={exampleYaml} lang="yaml" filename="config.yml" />
+</DocsLayout>

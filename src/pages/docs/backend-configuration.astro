@@ -1,0 +1,42 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'server-properties', text: 'server.properties' },
+  { depth: 2, slug: 'paper-spigot', text: 'Paper / Spigot Configuration' },
+  { depth: 2, slug: 'firewall-ufw', text: 'Firewalling Backend Ports' },
+];
+
+const serverProps = `online-mode=false
+network-compression-threshold=-1`;
+
+const spigotYml = `settings:
+  bungeecord: true`;
+
+const ufwRules = `sudo ufw allow 25565/tcp
+sudo ufw allow from <PROXY_IP> to any port 25566 proto tcp
+sudo ufw deny 25566/tcp`;
+---
+
+<DocsLayout
+  title="Backend Server Configuration"
+  description="How to configure Spigot, Paper, and Purpur backend servers behind FlameCord 3.0.0."
+  headings={headings}
+>
+  <h2 id="server-properties">server.properties</h2>
+  <p>Because FlameCord handles Mojang authentication and packet compression at the proxy edge, set <code>online-mode=false</code> and disable double compression on every backend server:</p>
+  <CodeBlock code={serverProps} lang="properties" filename="server.properties" />
+
+  <h2 id="paper-spigot">Paper / Spigot Configuration</h2>
+  <p>Depending on the forwarding mode configured for that backend in FlameCord's <code>config.yml</code>:</p>
+  <ul>
+    <li><strong>MODERN (Recommended for Paper 1.13+):</strong> Keep <code>bungeecord: false</code> in <code>spigot.yml</code> and enable <code>proxies.velocity.enabled: true</code> in <code>config/paper-global.yml</code> with the same <code>forwarding.secret</code>.</li>
+    <li><strong>LEGACY / BUNGEEGUARD:</strong> Set <code>settings.bungeecord: true</code> in <code>spigot.yml</code>:</li>
+  </ul>
+  <CodeBlock code={spigotYml} lang="yaml" filename="spigot.yml" />
+
+  <h2 id="firewall-ufw">Firewalling Backend Ports</h2>
+  <p>Never expose backend server ports (e.g. <code>25566</code>) to the public internet. Bind backends to <code>127.0.0.1</code> when on the same machine, or restrict access to your proxy IP with UFW/iptables:</p>
+  <CodeBlock code={ufwRules} lang="bash" filename="UFW Firewall" />
+</DocsLayout>

@@ -1,0 +1,219 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const featureGroups = [
+  {
+    category: 'FlameCord 3.0.0 Headline Features',
+    items: [
+      {
+        title: 'Per-Server Velocity Modern Forwarding',
+        badge: '3.0.0',
+        desc: 'Configure NONE, LEGACY, BUNGEEGUARD, or MODERN (HMAC-SHA256 velocity:player_info protocol v1–v4) globally or per backend server in config.yml or /servermanager.',
+      },
+      {
+        title: 'In-Game Server Manager (/servermanager)',
+        badge: '3.0.0',
+        desc: 'Add, remove, edit addresses, update MOTDs, toggle restricted mode, switch forwarding modes, and inspect audit logs live with zero proxy restarts.',
+      },
+      {
+        title: 'Native Minecraft Dialog GUIs (1.21.6+)',
+        badge: '3.0.0',
+        desc: 'Powered by the new :dialog module, clients on 1.21.6+ get native modal dialogs while older clients automatically receive a clickable chat UI fallback.',
+      },
+      {
+        title: 'In-Game Configuration Manager (/flamecord settings)',
+        badge: '3.0.0',
+        desc: 'Dynamically discovers config.yml, flamecord.yml, waterfall.yml, modules.yml, and messages.yml with type validation, comment preservation, secret redaction, and granular permissions.',
+      },
+      {
+        title: 'Kyori Adventure & MiniMessage 4.21.0',
+        badge: '3.0.0',
+        desc: 'Native MiniMessage tags, gradients, <#RRGGBB> hex colors, automatic idempotent legacy code migration, and automatic hex downsampling for pre-1.16 clients.',
+      },
+      {
+        title: 'Automatic Config Migration (.pre-3.0.bak)',
+        badge: '3.0.0',
+        desc: 'Upgrades existing FlameCord 2.x configurations to config-version: 3.0 on startup while creating timestamped/backup copies before any modification.',
+      },
+    ],
+  },
+  {
+    category: 'Security & AntiBot Engine',
+    items: [
+      {
+        title: '12-Layer AntiBot Pipeline',
+        badge: 'Core',
+        desc: 'Accounts, Country (GeoLite2), FastChat & Repetition, Latency, Limbo Map CAPTCHA, Lockdown, Nickname, Packets VLS, Password Reuse, Ratelimit, Reconnect, and ProxyCheck.',
+      },
+      {
+        title: 'Linux ipset & iptables Firewall',
+        badge: 'Kernel',
+        desc: 'Drops offending IPs at the raw PREROUTING table with configurable expiry (antibot.firewall.time) and automatic local backend IP whitelisting.',
+      },
+      {
+        title: 'PacketLimiter & Optimistic Exceptions',
+        badge: 'Protection',
+        desc: 'Enforces max_packets_per_second (4096) and max_packets_data_per_second (32 MB/s) while suppressing transient decode/chat-ack noise.',
+      },
+      {
+        title: '36+ Proxy, VPN & Tor IP Feeds',
+        badge: 'Network',
+        desc: 'Automatically fetches and caches 36+ public proxy/VPN/Tor blocklists (with Windows trust root support and optional online-check API).',
+      },
+    ],
+  },
+  {
+    category: 'Performance, Protocol & Build Infrastructure',
+    items: [
+      {
+        title: 'Java 8 – 25+ Multi-Version Compatibility',
+        badge: 'JVM',
+        desc: 'Built with Gradle 9.9.2 and Java 25 toolchain targeting Java 8 bytecode so it runs on Java 8, 11, 17, 21, and 25+.',
+      },
+      {
+        title: 'Minecraft 1.7.x through 26.x',
+        badge: 'Protocol',
+        desc: 'Full protocol support from 1.7.2 (4) through 1.21.11 (774) and 26.1–26.3 (775–777), including Modern Forge and chained proxies.',
+      },
+      {
+        title: 'Libdeflate, Epoll & io_uring',
+        badge: 'Native',
+        desc: 'Netty 4.2.22.Final native transports for Linux x86_64 and aarch64, Libdeflate compression, TCP Fast Open (3), and async Netty DNS.',
+      },
+      {
+        title: 'Built-in Load Balancer & /lobby',
+        badge: 'Routing',
+        desc: 'Distributes joins and fallbacks across lobby servers with /lobby (/hub) command and per-command blacklists.',
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Features — FlameCord 3.0.0"
+  description="Explore every verified feature in FlameCord 3.0.0: per-server Velocity modern forwarding, ServerManager, ConfigManager, Dialog GUIs, Adventure MiniMessage, and 12-layer AntiBot."
+>
+  <section class="section">
+    <div class="container">
+      <div class="page-hero">
+        <span class="badge badge-accent">FlameCord 3.0.0</span>
+        <h1>Engineered for Modern Minecraft Networks</h1>
+        <p>Every feature below is verified directly against the FlameCord 3.0.0 source code.</p>
+        <div class="page-hero-actions">
+          <a href="/download" class="btn btn-primary">Download 3.0.0</a>
+          <a href="/docs" class="btn btn-secondary">Read Documentation</a>
+        </div>
+      </div>
+
+      {featureGroups.map((group) => (
+        <div class="feature-group">
+          <h2 class="group-title">{group.category}</h2>
+          <div class="grid-2">
+            {group.items.map((item) => (
+              <div class="card">
+                <div class="card-top">
+                  <h3>{item.title}</h3>
+                  <span class="badge badge-accent">{item.badge}</span>
+                </div>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div class="card cta-box">
+        <div>
+          <h2>Ready to upgrade to FlameCord 3.0.0?</h2>
+          <p>Check the 2.x → 3.0.0 migration guide or explore the complete configuration reference.</p>
+        </div>
+        <div class="cta-btns">
+          <a href="/docs/migration" class="btn btn-primary">Migration Guide</a>
+          <a href="/docs/configuration" class="btn btn-secondary">Config Reference</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    text-align: center;
+    max-width: 72ch;
+    margin: 0 auto 3.5rem;
+  }
+  .page-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 0.6rem 0 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .page-hero p {
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    margin: 0 0 1.5rem;
+  }
+  .page-hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .feature-group {
+    margin-bottom: 3rem;
+  }
+  .group-title {
+    font-size: 1.45rem;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .card-top h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+  .card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+  .cta-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--accent-soft) 100%);
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+  .cta-box h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.35rem;
+  }
+  .cta-box p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .cta-btns {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 760px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

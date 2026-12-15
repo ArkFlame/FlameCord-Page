@@ -1,0 +1,63 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import { getConfigOptions } from '@/data/config-docs';
+
+const files = [
+  { name: 'config.yml', href: '/docs/configuration/config-yml', count: getConfigOptions('config.yml').length, desc: 'Core proxy, listeners, backend servers, permissions, and per-server forwarding modes.' },
+  { name: 'flamecord.yml', href: '/docs/configuration/flamecord-yml', count: getConfigOptions('flamecord.yml').length, desc: '12-layer AntiBot, Custom MOTD, Maintenance mode, Load Balancer, Logger, and Optimistic Exceptions.' },
+  { name: 'waterfall.yml', href: '/docs/configuration/waterfall-yml', count: getConfigOptions('waterfall.yml').length, desc: 'Async Netty DNS resolver, tab-complete throttling, and plugin channel limits.' },
+  { name: 'modules.yml', href: '/docs/configuration/modules-yml', count: getConfigOptions('modules.yml').length, desc: 'Enable or disable built-in BungeeCord command modules.' },
+  { name: 'messages.yml', href: '/docs/configuration/messages-yml', count: getConfigOptions('messages.yml').length, desc: 'MiniMessage localization strings for FlameCord, BungeeCord, AntiBot, and ServerManager.' },
+  { name: 'Runtime & Secret Files', href: '/docs/configuration/runtime-files', count: 7, desc: 'forwarding.secret, GeoLite2-Country.mmdb, Limbo/Reconnect caches, whitelist/, and audit logs.' },
+];
+
+const headings = [
+  { depth: 2, slug: 'discovered-files', text: 'Discovered Configuration Files' },
+  { depth: 2, slug: 'migration-notes', text: 'Automatic 3.0.0 Migration' },
+];
+---
+
+<DocsLayout
+  title="Configuration Reference"
+  description="Complete, source-verified reference for every configuration file and option in FlameCord 3.0.0."
+  headings={headings}
+>
+  <h2 id="discovered-files">Discovered Configuration Files</h2>
+  <p>Every configuration file below was extracted directly from the FlameCord 3.0.0 source code, including exact defaults, data types, and restart requirements.</p>
+  <div class="cfg-index-grid">
+    {files.map((f) => (
+      <a href={f.href} class="card card-hover cfg-index-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <code>{f.name}</code>
+          <span class="badge badge-accent">{f.count} entries</span>
+        </div>
+        <p>{f.desc}</p>
+      </a>
+    ))}
+  </div>
+
+  <h2 id="migration-notes">Automatic 3.0.0 Migration</h2>
+  <p>All 5 YAML files include <code>config-version: 3.0</code> and are automatically migrated with <code>.pre-3.0.bak</code> backups on startup. You can also edit them live in-game using <code>/flamecord settings</code>.</p>
+</DocsLayout>
+
+<style>
+  .cfg-index-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .cfg-index-card {
+    padding: 1.15rem;
+    color: var(--text-primary);
+  }
+  .cfg-index-card p {
+    margin: 0.55rem 0 0 !important;
+    font-size: 0.88rem;
+    color: var(--text-muted) !important;
+  }
+  @media (max-width: 640px) {
+    .cfg-index-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

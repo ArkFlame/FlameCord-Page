@@ -1,0 +1,44 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'native-transport', text: 'Libdeflate, Epoll & io_uring' },
+  { depth: 2, slug: 'jvm-flags', text: 'Recommended JVM Flags' },
+  { depth: 2, slug: 'balancer', text: 'Built-in Load Balancer' },
+];
+
+const jvmFlags = `java -Xms512M -Xmx1G -XX:+UseG1GC -XX:G1HeapRegionSize=4M -XX:+UnlockExperimentalVMOptions -XX:+ParallelRefProcEnabled -XX:+AlwaysPreTouch -XX:MaxInlineLevel=15 -jar FlameCord.jar`;
+
+const balancerYaml = `balancer:
+  enabled: true
+  on-join: true
+  fallback: true
+  lobby-command: true
+  command-blacklist:
+    - auth
+  servers:
+    - lobby-1
+    - lobby-2`;
+---
+
+<DocsLayout
+  title="Performance Optimization"
+  description="Tune Libdeflate compression, Netty Epoll/io_uring, TCP Fast Open, JVM flags, and the built-in Load Balancer."
+  headings={headings}
+>
+  <h2 id="native-transport">Libdeflate, Epoll &amp; io_uring</h2>
+  <ul>
+    <li><strong>Libdeflate Compression:</strong> FlameCord uses native Libdeflate instead of standard zlib, cutting proxy CPU usage under high player counts. Keep <code>network_compression_threshold: 256</code> on the proxy and <code>-1</code> on backends.</li>
+    <li><strong>Netty 4.2.22 Native Transports:</strong> Automatically uses Epoll or io_uring on Linux (<code>x86_64</code> and <code>aarch64</code>) and async Netty DNS (<code>use_netty_dns_resolver: true</code> in <code>waterfall.yml</code>).</li>
+    <li><strong>TCP Fast Open:</strong> Enabled by default (<code>tcp-fast-open: 3</code> in <code>flamecord.yml</code>) on supported Linux kernels.</li>
+    <li><strong>PacketLimiter:</strong> Protects the proxy from packet floods via <code>max_packets_per_second: 4096</code> and <code>max_packets_data_per_second: 33554432</code>.</li>
+  </ul>
+
+  <h2 id="jvm-flags">Recommended JVM Flags</h2>
+  <CodeBlock code={jvmFlags} lang="bash" filename="Optimized Start Command" />
+
+  <h2 id="balancer">Built-in Load Balancer</h2>
+  <p>Distribute players across multiple lobbies without extra plugins using <code>balancer.*</code> in <code>flamecord.yml</code>:</p>
+  <CodeBlock code={balancerYaml} lang="yaml" filename="flamecord.yml" />
+</DocsLayout>

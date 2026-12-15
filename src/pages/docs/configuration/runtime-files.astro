@@ -1,0 +1,40 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+
+const headings = [
+  { depth: 2, slug: 'files', text: 'Runtime, Secret & Persistence Files' },
+];
+
+const runtimeFiles = [
+  { file: 'forwarding.secret', scope: 'Secret (Redacted)', purpose: 'Auto-generated 32-byte URL-safe Base64 secret used by MODERN (Velocity) and BUNGEEGUARD forwarding.' },
+  { file: 'GeoLite2-Country.mmdb', scope: 'Read-Only Binary', purpose: 'MaxMind GeoLite2 Country database used by antibot.country.* checks.' },
+  { file: '.flamecord/servermanager-actions.log', scope: 'Audit Log', purpose: 'Append-only log of /servermanager changes, /flamecord settings edits, and CONFIG_MIGRATE events.' },
+  { file: 'flamecord/limbo-ips.txt & limbo-names.txt', scope: 'Runtime Cache', purpose: 'Persisted IP addresses and usernames that passed the Limbo Map-Art CAPTCHA.' },
+  { file: 'flamecord/reconnect-ips.txt & reconnect-names.txt', scope: 'Runtime Cache', purpose: 'Persisted IP addresses and usernames that passed the Reconnect challenge.' },
+  { file: 'whitelist/', scope: 'Persistence Directory', purpose: 'Managed by UserWhitelistManager (/flamecord whitelist add/remove).' },
+  { file: 'locations.yml', scope: 'Optional Module', purpose: 'Stores last player server locations when modules.yml reconnect.enabled is true.' },
+];
+---
+
+<DocsLayout
+  title="Runtime & Secret Files"
+  description="Documentation for forwarding.secret, GeoLite2-Country.mmdb, action logs, Limbo/Reconnect caches, and whitelist storage."
+  headings={headings}
+>
+  <h2 id="files">Runtime, Secret &amp; Persistence Files</h2>
+  <p>In addition to the 5 core YAML files, FlameCord 3.0.0 manages these runtime and secret files (also visible with redaction/read-only protection in <code>ConfigurationDiscovery</code>):</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>File / Path</th><th>Scope</th><th>Purpose</th></tr></thead>
+      <tbody>
+        {runtimeFiles.map((rf) => (
+          <tr>
+            <td><code>{rf.file}</code></td>
+            <td><span class="badge">{rf.scope}</span></td>
+            <td>{rf.purpose}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</DocsLayout>

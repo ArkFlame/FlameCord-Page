@@ -1,0 +1,40 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'overview', text: 'Overview & Native Dialog GUIs' },
+  { depth: 2, slug: 'commands', text: 'Subcommands & Examples' },
+  { depth: 2, slug: 'audit-log', text: 'Action Audit Logs' },
+];
+
+const smExamples = `/servermanager gui
+/servermanager add survival 127.0.0.1 25567 MODERN "<#F1F5F9>Survival</#F1F5F9>"
+/servermanager setaddress survival 127.0.0.1 25568
+/servermanager motd survival "<gradient:#FF416C:#DC2626>Survival 3.0</gradient>"
+/servermanager restricted survival true
+/servermanager slashserver survival true
+/servermanager info survival
+/servermanager list
+/servermanager logs 1
+/servermanager remove survival`;
+---
+
+<DocsLayout
+  title="In-Game Server Manager"
+  description="Manage backend servers, forwarding modes, MOTDs, and audit logs live in-game with /servermanager and Native Minecraft Dialog GUIs."
+  headings={headings}
+>
+  <h2 id="overview">Overview &amp; Native Dialog GUIs</h2>
+  <p>FlameCord 3.0.0 introduces <code>/servermanager</code> (aliases: <code>/sm</code>, <code>/srvmanager</code>, permission: <code>flamecord.servermanager</code>). Every change applies immediately to the running proxy, persists to <code>config.yml</code>, and automatically whitelists added backend IPs in the AntiBot firewall.</p>
+  <ul>
+    <li><strong>Minecraft 1.21.6+ Clients:</strong> Receive Native Minecraft Dialog GUIs powered by FlameCord's <code>:dialog</code> module (<code>MultiActionDialog</code>, <code>ConfirmationDialog</code>, text/boolean/option inputs).</li>
+    <li><strong>Older Clients (&lt; 1.21.6):</strong> Automatically receive an interactive clickable/hoverable MiniMessage chat GUI fallback.</li>
+  </ul>
+
+  <h2 id="commands">Subcommands &amp; Examples</h2>
+  <CodeBlock code={smExamples} lang="text" filename="/servermanager commands" />
+
+  <h2 id="audit-log">Action Audit Logs</h2>
+  <p>Every server addition, removal, address/MOTD/forwarding edit, and config migration is recorded in <code>.flamecord/servermanager-actions.log</code>. Staff can inspect paginated audit history directly in-game with <code>/servermanager logs [page]</code> or inside the GUI.</p>
+</DocsLayout>

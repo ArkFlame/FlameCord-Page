@@ -1,0 +1,34 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'overview', text: 'Kyori Adventure 4.21.0 Integration' },
+  { depth: 2, slug: 'examples', text: 'MiniMessage Syntax Examples' },
+  { depth: 2, slug: 'downsampling', text: 'Legacy Client Downsampling (< 1.16)' },
+];
+
+const motdExample = `custom-motd:
+  motd:
+    enabled: true
+    motds:
+      - |-
+        <gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#94A3B8>•</#94A3B8> <#F1F5F9>Proxy Server</#F1F5F9> <#94A3B8>(<#F87171>%onlineplayers%</#F87171>/<#F87171>%maxplayers%</#F87171>)</#94A3B8>
+        <#94A3B8>Edit flamecord.yml · <#FB7185>HEX</#FB7185>`;
+---
+
+<DocsLayout
+  title="Adventure & MiniMessage"
+  description="Use Kyori Adventure 4.21.0 MiniMessage gradients, <#RRGGBB> hex colors, and click/hover events across FlameCord 3.0.0."
+  headings={headings}
+>
+  <h2 id="overview">Kyori Adventure 4.21.0 Integration</h2>
+  <p>FlameCord 3.0.0 natively bundles Kyori Adventure <code>4.21.0</code> and MiniMessage across <code>messages.yml</code>, <code>config.yml</code> listener/server MOTDs, <code>flamecord.yml</code> custom MOTDs/maintenance screens, and built-in commands.</p>
+  <p>Existing legacy codes (<code>&amp;a</code>, <code>§c</code>, <code>&amp;#RRGGBB</code>) are automatically migrated to MiniMessage tags by <code>MiniMessageManager.migrateLegacy()</code>.</p>
+
+  <h2 id="examples">MiniMessage Syntax Examples</h2>
+  <CodeBlock code={motdExample} lang="yaml" filename="flamecord.yml" />
+
+  <h2 id="downsampling">Legacy Client Downsampling (&lt; 1.16)</h2>
+  <p>When a player connects on Minecraft <code>1.7.x – 1.15.2</code> (protocol version &lt; <code>735</code>), FlameCord automatically downsamples 24-bit RGB hex colors and gradients to the nearest legacy 16-color palette via <code>ChatColor.downsampleHexComponents()</code>.</p>
+</DocsLayout>

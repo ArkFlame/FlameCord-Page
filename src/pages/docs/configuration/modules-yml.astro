@@ -1,0 +1,47 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import ConfigReferenceTable from '@/components/ConfigReferenceTable.astro';
+import { getConfigOptions } from '@/data/config-docs';
+
+const options = getConfigOptions('modules.yml');
+
+const headings = [
+  { depth: 2, slug: 'options', text: 'All modules.yml Options' },
+  { depth: 2, slug: 'example', text: 'Complete modules.yml Example' },
+];
+
+const exampleYaml = `config-version: 3.0
+alert:
+  enabled: true
+find:
+  enabled: true
+ip:
+  enabled: true
+list:
+  enabled: true
+perms:
+  enabled: true
+reload:
+  enabled: true
+send:
+  enabled: true
+server:
+  enabled: true
+reconnect:
+  enabled: false
+slashserver:
+  enabled: false`;
+---
+
+<DocsLayout
+  title="modules.yml Reference"
+  description="Enable or disable built-in BungeeCord command modules in modules.yml. All module toggles require a proxy restart."
+  headings={headings}
+>
+  <h2 id="options">All modules.yml Options</h2>
+  <ConfigReferenceTable options={options} filterId="cfg-modules-yml" />
+
+  <h2 id="example">Complete modules.yml Example</h2>
+  <CodeBlock code={exampleYaml} lang="yaml" filename="modules.yml" />
+</DocsLayout>

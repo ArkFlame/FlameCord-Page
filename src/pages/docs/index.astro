@@ -1,0 +1,68 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import { DOCS_NAV } from '@/data/docs-nav';
+
+const headings = [
+  { depth: 2, slug: 'quick-links', text: 'Documentation Sections' },
+  { depth: 2, slug: 'highlights', text: 'FlameCord 3.0.0 Highlights' },
+];
+---
+
+<DocsLayout
+  title="FlameCord 3.0.0 Documentation"
+  description="Official documentation, setup guides, forwarding tutorials, and complete configuration references for FlameCord 3.0.0."
+  headings={headings}
+>
+  <div class="callout callout-info">
+    <div class="callout-title">FlameCord 3.0.0</div>
+    <p style="margin:0;">Supports <strong>Minecraft 1.7.x – 26.x</strong> and <strong>Java 8 – Java 25+</strong> with automatic config migration from 2.x.</p>
+  </div>
+
+  <h2 id="quick-links">Documentation Sections</h2>
+  {DOCS_NAV.map((group) => (
+    <div style="margin-bottom: 1.5rem;">
+      <h3>{group.group}</h3>
+      <div class="doc-cards-grid">
+        {group.items.map((item) => (
+          <a href={item.href} class="card card-hover doc-mini-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <strong>{item.title}</strong>
+              {item.badge && <span class="badge badge-accent">{item.badge}</span>}
+            </div>
+            <p>{item.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  ))}
+
+  <h2 id="highlights">FlameCord 3.0.0 Highlights</h2>
+  <ul>
+    <li><strong>Per-Server Velocity Modern Forwarding:</strong> Choose <code>NONE</code>, <code>LEGACY</code>, <code>BUNGEEGUARD</code>, or <code>MODERN</code> per backend server.</li>
+    <li><strong>Live In-Game Server &amp; Config Managers:</strong> Manage servers (<code>/servermanager</code>) and edit settings (<code>/flamecord settings</code>) with Native Dialog GUIs on 1.21.6+ or chat fallbacks on older clients.</li>
+    <li><strong>Kyori Adventure &amp; MiniMessage 4.21.0:</strong> Rich gradients and hex colors with automatic legacy code migration.</li>
+    <li><strong>12-Layer AntiBot &amp; Kernel Firewall:</strong> Protects your network with Limbo map CAPTCHAs, 36+ proxy feeds, and Linux <code>ipset</code>/<code>iptables</code> blocking.</li>
+  </ul>
+</DocsLayout>
+
+<style>
+  .doc-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+  .doc-mini-card {
+    padding: 1rem 1.1rem;
+    color: var(--text-primary);
+  }
+  .doc-mini-card p {
+    margin: 0.35rem 0 0 !important;
+    font-size: 0.87rem;
+    color: var(--text-muted) !important;
+  }
+  @media (max-width: 640px) {
+    .doc-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

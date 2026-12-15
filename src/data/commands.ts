@@ -1,0 +1,203 @@
+export interface SubcommandDoc {
+  syntax: string;
+  permission?: string;
+  description: string;
+}
+
+export interface CommandDoc {
+  name: string;
+  aliases: string[];
+  permission: string | null;
+  module: string;
+  newIn30?: boolean;
+  description: string;
+  usage: string;
+  subcommands: SubcommandDoc[];
+}
+
+export const COMMANDS: CommandDoc[] = [
+  {
+    name: 'flamecord',
+    aliases: [],
+    permission: 'Per-subcommand',
+    module: 'core',
+    description: 'Primary FlameCord administration, AntiBot, reload, stats, and Configuration Manager command.',
+    usage: '/flamecord <help|reload|stats|settings|whitelist|firewall|accounts|lockdown>',
+    subcommands: [
+      { syntax: '/flamecord help', description: 'Displays the interactive MiniMessage FlameCord command help menu.' },
+      { syntax: '/flamecord reload', permission: 'flamecord.reload', description: 'Reloads FlameCord, Waterfall, and BungeeCord configurations and antibot checks.' },
+      { syntax: '/flamecord stats', permission: 'flamecord.stats', description: 'Toggles live AntiBot actionbar stats for players or prints per-check AntiBot block statistics to console.' },
+      { syntax: '/flamecord settings [gui|reload]', permission: 'flamecord.settings', description: 'Opens the in-game Configuration Manager GUI (Dialog GUI on 1.21.6+, chat fallback on older clients) or reloads settings metadata.' },
+      { syntax: '/flamecord whitelist <add|remove> <ip|name>', permission: 'flamecord.whitelist', description: 'Adds or removes a player name or IP address from the persistent UserWhitelistManager.' },
+      { syntax: '/flamecord firewall <add|remove|list|clear|info> [ip]', permission: 'flamecord.firewall', description: 'Adds/removes IPs, lists active firewalled addresses, clears all firewall entries, or inspects firewall reason/status for an IP.' },
+      { syntax: '/flamecord accounts <add|remove|clear> <ip> [name]', permission: 'flamecord.accounts', description: 'Manages tracked player accounts associated with an IP address.' },
+      { syntax: '/flamecord lockdown [start|stop|clear]', permission: 'flamecord.lockdown', description: 'Manually starts, stops, or clears proxy lockdown mode.' },
+    ],
+  },
+  {
+    name: 'servermanager',
+    aliases: ['sm', 'srvmanager'],
+    permission: 'flamecord.servermanager',
+    module: 'core',
+    newIn30: true,
+    description: 'Live in-game Server Manager with Native Dialog GUIs (1.21.6+), per-server forwarding mode configuration, config.yml persistence, and action audit logs.',
+    usage: '/servermanager [gui|add|remove|setaddress|motd|restricted|info|list|logs|help]',
+    subcommands: [
+      { syntax: '/servermanager gui', description: 'Opens the interactive Server Manager GUI (also the default when run by a player with no arguments).' },
+      { syntax: '/servermanager add <name> <ip> <port> <mode> [motd]', description: 'Adds a live backend server (also accepts <ip:port>), sets its forwarding mode (NONE|LEGACY|BUNGEEGUARD|MODERN), and whitelists its IP.' },
+      { syntax: '/servermanager remove <name>', description: 'Removes a backend server live and persists the removal to config.yml (aliases: delete, del, rem).' },
+      { syntax: '/servermanager setaddress <name> <ip> <port>', description: 'Updates a server address live (aliases: setip, update, edit).' },
+      { syntax: '/servermanager motd <name> <motd>', description: 'Updates a backend server MOTD live (MiniMessage supported).' },
+      { syntax: '/servermanager restricted <name> <true|false>', description: 'Toggles whether players require bungeecord.server.<name> to join.' },
+      { syntax: '/servermanager slashserver <name> <true|false>', description: 'Toggles /<name> shortcut command registration for this server (requires slashserver.enabled in modules.yml).' },
+      { syntax: '/servermanager info <name>', description: 'Displays address, forwarding mode, MOTD, restricted status, and online player count.' },
+      { syntax: '/servermanager list', description: 'Lists all configured backend servers.' },
+      { syntax: '/servermanager logs [page]', description: 'Displays paginated entries from .flamecord/servermanager-actions.log (aliases: log, history, actionlog, actionlogs).' },
+      { syntax: '/servermanager help', description: 'Displays Server Manager command usage.' },
+    ],
+  },
+  {
+    name: 'bplugins',
+    aliases: [],
+    permission: 'flamecord.bplugins',
+    module: 'core',
+    description: 'Lists all loaded proxy plugins and their versions.',
+    usage: '/bplugins',
+    subcommands: [],
+  },
+  {
+    name: 'bip',
+    aliases: [],
+    permission: 'flamecord.bip',
+    module: 'core',
+    description: 'Displays a connected player’s IP address, protocol version, and current backend server.',
+    usage: '/bip <player>',
+    subcommands: [],
+  },
+  {
+    name: 'bkick',
+    aliases: [],
+    permission: 'flamecord.bkick',
+    module: 'core',
+    description: 'Kicks a player from the proxy with an optional MiniMessage reason.',
+    usage: '/bkick <player> [reason]',
+    subcommands: [],
+  },
+  {
+    name: 'lobby',
+    aliases: ['hub'],
+    permission: null,
+    module: 'balancer (flamecord.yml)',
+    description: 'Connects the player to a load-balanced lobby server when balancer.lobby-command is enabled.',
+    usage: '/lobby',
+    subcommands: [],
+  },
+  {
+    name: 'bungee',
+    aliases: [],
+    permission: null,
+    module: 'core',
+    description: 'Displays the FlameCord / BungeeCord proxy version string.',
+    usage: '/bungee',
+    subcommands: [],
+  },
+  {
+    name: 'end',
+    aliases: [],
+    permission: 'bungeecord.command.end',
+    module: 'core',
+    description: 'Gracefully shuts down the FlameCord proxy.',
+    usage: '/end [reason]',
+    subcommands: [],
+  },
+  {
+    name: 'ip',
+    aliases: [],
+    permission: 'bungeecord.command.ip',
+    module: 'modules.yml (ip.enabled)',
+    description: 'Shows the IP address of an online player.',
+    usage: '/ip <player>',
+    subcommands: [],
+  },
+  {
+    name: 'perms',
+    aliases: [],
+    permission: 'bungeecord.command.perms',
+    module: 'modules.yml (perms.enabled)',
+    description: 'Lists your current BungeeCord/FlameCord permission groups and nodes.',
+    usage: '/perms',
+    subcommands: [],
+  },
+  {
+    name: 'greload',
+    aliases: [],
+    permission: 'bungeecord.command.reload',
+    module: 'modules.yml (reload.enabled)',
+    description: 'Reloads BungeeCord config.yml and proxy settings.',
+    usage: '/greload',
+    subcommands: [],
+  },
+  {
+    name: 'alert',
+    aliases: [],
+    permission: 'bungeecord.command.alert',
+    module: 'modules.yml (alert.enabled)',
+    description: 'Broadcasts a formatted message to all players across all backend servers.',
+    usage: '/alert <message>',
+    subcommands: [],
+  },
+  {
+    name: 'alertraw',
+    aliases: [],
+    permission: 'bungeecord.command.alertraw',
+    module: 'modules.yml (alert.enabled)',
+    description: 'Broadcasts a raw JSON chat component to all players across the proxy.',
+    usage: '/alertraw <json>',
+    subcommands: [],
+  },
+  {
+    name: 'find',
+    aliases: [],
+    permission: 'bungeecord.command.find',
+    module: 'modules.yml (find.enabled)',
+    description: 'Shows which backend server an online player is currently connected to.',
+    usage: '/find <player>',
+    subcommands: [],
+  },
+  {
+    name: 'glist',
+    aliases: [],
+    permission: 'bungeecord.command.list',
+    module: 'modules.yml (list.enabled)',
+    description: 'Lists all online players grouped by backend server.',
+    usage: '/glist [all]',
+    subcommands: [],
+  },
+  {
+    name: 'send',
+    aliases: [],
+    permission: 'bungeecord.command.send',
+    module: 'modules.yml (send.enabled)',
+    description: 'Transfers a player, all players, or players on a server to another backend server.',
+    usage: '/send <player|all|current|server> <target>',
+    subcommands: [],
+  },
+  {
+    name: 'server',
+    aliases: [],
+    permission: 'bungeecord.command.server',
+    module: 'modules.yml (server.enabled)',
+    description: 'Switches to a backend server or lists available servers.',
+    usage: '/server [server]',
+    subcommands: [],
+  },
+  {
+    name: 'gkick',
+    aliases: [],
+    permission: 'bungeecord.command.kick',
+    module: 'module/cmd-kick',
+    description: 'Built-in BungeeCord kick module command (module/cmd-kick).',
+    usage: '/gkick <player> [reason]',
+    subcommands: [],
+  },
+];

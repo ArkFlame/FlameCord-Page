@@ -1,0 +1,36 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import ConfigReferenceTable from '@/components/ConfigReferenceTable.astro';
+import { getConfigOptions } from '@/data/config-docs';
+
+const options = getConfigOptions('waterfall.yml').filter((o) => o.key !== '');
+
+const headings = [
+  { depth: 2, slug: 'options', text: 'All waterfall.yml Options' },
+  { depth: 2, slug: 'example', text: 'Complete waterfall.yml Example' },
+];
+
+const exampleYaml = `config-version: 3.0
+log_initial_handler_connections: true
+game_version: ''
+use_netty_dns_resolver: true
+throttling:
+  tab_complete: 1000
+disable_modern_tab_limiter: true
+disable_tab_list_rewrite: true
+registered_plugin_channels_limit: 128
+plugin_channel_name_limit: 128`;
+---
+
+<DocsLayout
+  title="waterfall.yml Reference"
+  description="Complete reference for waterfall.yml: Netty DNS resolver, tab-complete throttling, and plugin channel limits."
+  headings={headings}
+>
+  <h2 id="options">All waterfall.yml Options</h2>
+  <ConfigReferenceTable options={options} filterId="cfg-waterfall-yml" />
+
+  <h2 id="example">Complete waterfall.yml Example</h2>
+  <CodeBlock code={exampleYaml} lang="yaml" filename="waterfall.yml" />
+</DocsLayout>

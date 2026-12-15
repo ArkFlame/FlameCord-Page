@@ -1,0 +1,72 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'modes', text: 'Supported Forwarding Modes' },
+  { depth: 2, slug: 'per-server', text: 'Global & Per-Server Configuration' },
+  { depth: 2, slug: 'paper-setup', text: 'Paper / Purpur Backend Setup' },
+  { depth: 2, slug: 'troubleshooting', text: 'Protocol & Verification Details' },
+];
+
+const configExample = `forwarding:
+  default-mode: MODERN
+  default-secret-file: forwarding.secret
+
+servers:
+  lobby:
+    motd: '<#F1F5F9>Modern Lobby</#F1F5F9>'
+    address: 127.0.0.1:25566
+    restricted: false
+    forwarding:
+      mode: MODERN
+      secret-file: forwarding.secret
+  legacy-survival:
+    motd: '<#F1F5F9>1.8.8 Survival</#F1F5F9>'
+    address: 127.0.0.1:25567
+    restricted: false
+    forwarding:
+      mode: LEGACY`;
+
+const paperGlobal = `proxies:
+  velocity:
+    enabled: true
+    online-mode: true
+    secret: "<paste contents of forwarding.secret>"`;
+---
+
+<DocsLayout
+  title="Velocity Modern Forwarding"
+  description="Configure NONE, LEGACY, BUNGEEGUARD, and MODERN (Velocity HMAC-SHA256) forwarding globally or per backend server in FlameCord 3.0.0."
+  headings={headings}
+>
+  <h2 id="modes">Supported Forwarding Modes</h2>
+  <p>FlameCord 3.0.0 implements <code>ForwardingMode</code> with four modes that can be set globally or overridden per backend server:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Mode</th><th>Protocol</th><th>Security</th><th>Use Case</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>NONE</code></td><td>No forwarding</td><td>Standalone</td><td>Auth lobbies or untrusted backends that should not receive forwarded UUID/IPs.</td></tr>
+        <tr><td><code>LEGACY</code></td><td>Handshake host <code>\00</code></td><td>IP-firewall required</td><td>Legacy Spigot/1.7–1.12.2 servers (supports Forge FML properties).</td></tr>
+        <tr><td><code>BUNGEEGUARD</code></td><td>Handshake + token property</td><td>Shared secret token</td><td>Spigot/Paper servers running the BungeeGuard plugin.</td></tr>
+        <tr><td><code>MODERN</code></td><td><code>velocity:player_info</code> (v1–v4)</td><td>HMAC-SHA256 signed</td><td>Modern Paper/Purpur/Folia/Fabric backends with Velocity forwarding enabled.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="per-server">Global &amp; Per-Server Configuration</h2>
+  <p>You can run a mixed network—for example, <code>MODERN</code> on Paper 1.21+ servers and <code>LEGACY</code> on a 1.8.8 minigame server—in <code>config.yml</code> or live via <code>/servermanager add</code>:</p>
+  <CodeBlock code={configExample} lang="yaml" filename="config.yml" />
+
+  <h2 id="paper-setup">Paper / Purpur Backend Setup</h2>
+  <p>Copy the string inside FlameCord's auto-generated <code>forwarding.secret</code> into your backend's <code>config/paper-global.yml</code> (and set <code>settings.bungeecord: false</code> in <code>spigot.yml</code>):</p>
+  <CodeBlock code={paperGlobal} lang="yaml" filename="config/paper-global.yml" />
+
+  <h2 id="troubleshooting">Protocol &amp; Verification Details</h2>
+  <ul>
+    <li>FlameCord's <code>VelocityForwardingProtocol</code> supports versions <code>1</code> through <code>4</code>, including 1.19/1.19.1/1.19.3+ chat public keys and key signer UUIDs.</li>
+    <li>If a backend configured for <code>MODERN</code> does not request <code>velocity:player_info</code> during login, FlameCord safely aborts the backend connection to prevent unauthenticated joins.</li>
+  </ul>
+</DocsLayout>
