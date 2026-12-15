@@ -1,0 +1,30 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import ConfigReferenceTable from '@/components/ConfigReferenceTable.astro';
+import { getConfigOptions } from '@/data/config-docs';
+
+const options = getConfigOptions('messages.yml');
+
+const headings = [
+  { depth: 2, slug: 'options', text: 'All messages.yml Keys (164)' },
+  { depth: 2, slug: 'example', text: 'Example MiniMessage Overrides' },
+];
+
+const exampleYaml = `config-version: 3.0
+flamecord_reload: '<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>All configuration files have been successfully reloaded!</#F1F5F9>'
+flamecord_nopermission: '<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You do not have permission to do this!</#F87171>'`;
+---
+
+<DocsLayout
+  title="messages.yml Reference"
+  description="All 164 MiniMessage localization keys in messages.yml for FlameCord, BungeeCord, AntiBot, ServerManager, and SettingsManager."
+  headings={headings}
+>
+  <h2 id="options">All messages.yml Keys (164)</h2>
+  <p>All messages support Kyori Adventure MiniMessage formatting (<code>&lt;gradient&gt;</code>, <code>&lt;#RRGGBB&gt;</code>, <code>&lt;click&gt;</code>, <code>&lt;hover&gt;</code>) and placeholders such as <code>{0}</code>, <code>{1}</code>. Pre-1.16 clients receive automatically downsampled legacy colors.</p>
+  <ConfigReferenceTable options={options} filterId="cfg-messages-yml" />
+
+  <h2 id="example">Example MiniMessage Overrides</h2>
+  <CodeBlock code={exampleYaml} lang="yaml" filename="messages.yml" />
+</DocsLayout>

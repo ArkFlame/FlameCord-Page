@@ -1,0 +1,87 @@
+---
+import { Code } from 'astro:components';
+import type { BuiltinLanguage } from 'shiki';
+
+interface Props {
+  code: string;
+  lang?: BuiltinLanguage | 'text';
+  filename?: string;
+}
+
+const { code, lang = 'yaml', filename } = Astro.props;
+const trimmed = code.trim();
+---
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">{filename || lang.toUpperCase()}</span>
+    <button
+      type="button"
+      class="code-copy-btn"
+      data-copy-code={trimmed}
+      aria-label="Copy code to clipboard"
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span>Copy</span>
+    </button>
+  </div>
+  <div class="code-block-body">
+    <Code code={trimmed} lang={lang} themes={{ light: 'github-light', dark: 'github-dark-default' }} />
+  </div>
+</div>
+
+<style>
+  .code-block {
+    margin: 1.25rem 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-code);
+  }
+  .code-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.9rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .code-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .code-copy-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+  }
+  .code-copy-btn.copied {
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .code-block-body :global(pre) {
+    padding: 1rem 1.15rem;
+    margin: 0;
+    background: transparent !important;
+  }
+  :global([data-theme='dark']) .code-block-body :global(.astro-code),
+  :global([data-theme='dark']) .code-block-body :global(.astro-code span) {
+    color: var(--shiki-dark) !important;
+  }
+</style>

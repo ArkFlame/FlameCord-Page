@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" description="The requested page could not be found.">
+  <section class="section">
+    <div class="container not-found">
+      <span class="badge badge-accent">404</span>
+      <h1>Page Not Found</h1>
+      <p>The page you are looking for may have moved during the FlameCord 3.0.0 documentation upgrade.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">Go Home</a>
+        <a href="/docs" class="btn btn-secondary">Browse Documentation</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+    max-width: 560px;
+    padding: 3rem 1rem;
+  }
+  .not-found h1 {
+    font-size: 2.4rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+  .not-found p {
+    color: var(--text-muted);
+    margin: 0 0 1.5rem;
+  }
+  .nf-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+</style>

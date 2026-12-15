@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { FAQS } from '@/data/faq';
+import { SITE } from '@/data/site';
+
+const categories = ['All', 'General', 'Forwarding', 'AntiBot', 'Performance', 'Compatibility'] as const;
+---
+
+<BaseLayout
+  title="Frequently Asked Questions — FlameCord 3.0.0"
+  description="Answers to common questions about FlameCord 3.0.0 installation, Velocity forwarding, AntiBot, ViaVersion, Geyser, and performance."
+>
+  <section class="section">
+    <div class="container faq-wrap">
+      <div class="faq-head">
+        <span class="badge badge-accent">Support</span>
+        <h1>Frequently Asked Questions</h1>
+        <p>Quick answers for FlameCord 3.0.0. Need help? Join our <a href={SITE.links.discord} target="_blank" rel="noopener noreferrer">Discord Server</a>.</p>
+      </div>
+
+      <div class="faq-filters" role="tablist" aria-label="Filter FAQ by category">
+        {categories.map((cat, i) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { active: i === 0 }]}
+            data-faq-filter={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        {FAQS.map((item) => (
+          <details class="card faq-item" data-faq-cat={item.category} open>
+            <summary class="faq-summary">
+              <span>{item.question}</span>
+              <span class="badge">{item.category}</span>
+            </summary>
+            <p class="faq-answer">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-faq-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-faq-cat]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-faq-filter') || 'All';
+      buttons.forEach((b) => b.classList.toggle('active', b === btn));
+      items.forEach((el) => {
+        const match = cat === 'All' || el.getAttribute('data-faq-cat') === cat;
+        el.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .faq-wrap {
+    max-width: 900px;
+  }
+  .faq-head {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .faq-head h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 0.6rem 0 0.5rem;
+  }
+  .faq-head p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .faq-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .filter-btn {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active,
+  .filter-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .faq-item {
+    padding: 1.1rem 1.35rem;
+  }
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.02rem;
+    list-style: none;
+  }
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-answer {
+    margin: 0.75rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+</style>

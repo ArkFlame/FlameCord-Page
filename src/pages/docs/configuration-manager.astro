@@ -1,0 +1,44 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'overview', text: 'Dynamic Configuration Discovery' },
+  { depth: 2, slug: 'permissions', text: 'Granular Permissions' },
+  { depth: 2, slug: 'safety', text: 'Safety, Redaction & Live Reload' },
+];
+
+const settingsCmds = `/flamecord settings
+/flamecord settings gui
+/flamecord settings reload`;
+---
+
+<DocsLayout
+  title="In-Game Configuration Manager"
+  description="Browse, validate, and edit FlameCord configuration files live in-game with /flamecord settings."
+  headings={headings}
+>
+  <h2 id="overview">Dynamic Configuration Discovery</h2>
+  <p>Run <code>/flamecord settings</code> (or <code>/flamecord settings gui</code>) to open the in-game Configuration Manager. Just like Server Manager, it renders Native Minecraft Dialog GUIs on <strong>1.21.6+</strong> clients and a clickable chat GUI on older clients.</p>
+  <p><code>ConfigurationDiscovery</code> dynamically scans your proxy directory for <code>config.yml</code>, <code>waterfall.yml</code>, <code>flamecord.yml</code>, <code>modules.yml</code>, <code>messages.yml</code>, <code>locations.yml</code>, and additional config files.</p>
+  <CodeBlock code={settingsCmds} lang="text" filename="/flamecord settings" />
+
+  <h2 id="permissions">Granular Permissions</h2>
+  <p><code>SettingsService</code> enforces strict per-action and per-file permissions:</p>
+  <ul>
+    <li><code>flamecord.settings</code> — Base permission to open Settings Manager.</li>
+    <li><code>flamecord.settings.view</code> — View configuration files and values.</li>
+    <li><code>flamecord.settings.edit</code> — Modify editable options.</li>
+    <li><code>flamecord.settings.reload</code> — Trigger live reloads from the UI.</li>
+    <li><code>flamecord.settings.reset</code> — Reset options to default values.</li>
+    <li><code>flamecord.settings.file.*</code> or <code>flamecord.settings.file.&lt;filename&gt;</code> — Control access per file (e.g., <code>flamecord.settings.file.flamecord.yml</code>).</li>
+  </ul>
+
+  <h2 id="safety">Safety, Redaction &amp; Live Reload</h2>
+  <ul>
+    <li><strong>Secret Redaction:</strong> Secret files (<code>forwarding.secret</code>) and secret keys (<code>*secret*</code>, <code>*password*</code>, <code>*token*</code>, <code>*api-key*</code>) are masked as <code>********</code>.</li>
+    <li><strong>Comment Preservation &amp; Atomic Backups:</strong> <code>CommentPreservingYamlEditor</code> preserves YAML comments, validates syntax with SnakeYAML, creates timestamped backups in <code>.flamecord/backups/</code>, and writes atomically.</li>
+    <li><strong>Async Disk I/O &amp; Concurrency Control:</strong> Disk reads/writes run on the daemon <code>flamecord-config-io</code> executor (never blocking Netty) with per-file <code>ReentrantLock</code> and SHA-256 optimistic concurrency checks.</li>
+    <li><strong>Restart Indicators:</strong> Safe options reload live immediately, while structural options are flagged as <em>Restart Required</em>.</li>
+  </ul>
+</DocsLayout>

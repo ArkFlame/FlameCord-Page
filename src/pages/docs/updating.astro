@@ -1,0 +1,32 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'safe-update', text: 'Recommended Update Workflow' },
+  { depth: 2, slug: 'rollback', text: 'Rolling Back Using Backups' },
+];
+---
+
+<DocsLayout
+  title="Updating FlameCord"
+  description="Best practices for updating FlameCord 3.0.0 safely with zero configuration loss."
+  headings={headings}
+>
+  <h2 id="safe-update">Recommended Update Workflow</h2>
+  <ol>
+    <li>Download the latest <code>FlameCord.jar</code> from BuiltByBit.</li>
+    <li>Stop the proxy gracefully using <code>/end</code> so <code>UserWhitelistManager</code>, Limbo/Reconnect caches, and action logs flush cleanly.</li>
+    <li>Back up your proxy directory (including <code>config.yml</code>, <code>flamecord.yml</code>, and <code>forwarding.secret</code>).</li>
+    <li>Replace <code>FlameCord.jar</code> and start the proxy.</li>
+  </ol>
+
+  <div class="callout callout-info">
+    <div class="callout-title">Live Config Reloads</div>
+    <p style="margin:0;">For routine configuration edits without a JAR update, use <code>/flamecord reload</code> or <code>/flamecord settings</code> instead of restarting.</p>
+  </div>
+
+  <h2 id="rollback">Rolling Back Using Backups</h2>
+  <p>If an upgrade ever requires rollback, restore your previous JAR and any <code>.pre-3.0.bak</code> files:</p>
+  <CodeBlock code="cp config.yml.pre-3.0.bak config.yml && cp flamecord.yml.pre-3.0.bak flamecord.yml" lang="bash" filename="Restore backup" />
+</DocsLayout>

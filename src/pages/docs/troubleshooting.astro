@@ -1,0 +1,34 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+
+const headings = [
+  { depth: 2, slug: 'forwarding-errors', text: 'Forwarding & IP / UUID Issues' },
+  { depth: 2, slug: 'antibot-false-positives', text: 'AntiBot False Positives' },
+  { depth: 2, slug: 'firewall-permissions', text: 'ipset / iptables Permission Errors' },
+  { depth: 2, slug: 'console-exceptions', text: 'Diagnosing Console Errors' },
+];
+---
+
+<DocsLayout
+  title="Troubleshooting"
+  description="Diagnose and resolve common connection, Velocity forwarding, AntiBot, ipset firewall, and plugin issues."
+  headings={headings}
+>
+  <h2 id="forwarding-errors">Forwarding &amp; IP / UUID Issues</h2>
+  <ul>
+    <li><strong>"Unable to connect" or "Invalid player info" on Paper:</strong> Ensure <code>forwarding.default-mode: MODERN</code> (or per-server <code>forwarding.mode: MODERN</code>) matches <code>proxies.velocity.enabled: true</code> in <code>config/paper-global.yml</code> and that both use the exact same <code>forwarding.secret</code>.</li>
+    <li><strong>"If you wish to use IP forwarding, please enable it in your BungeeCord config":</strong> Your backend has <code>bungeecord: true</code> in <code>spigot.yml</code>, but FlameCord is set to <code>NONE</code> or <code>MODERN</code>. Switch FlameCord to <code>LEGACY</code>/<code>BUNGEEGUARD</code> or switch the backend to Paper Velocity forwarding.</li>
+  </ul>
+
+  <h2 id="antibot-false-positives">AntiBot False Positives</h2>
+  <ul>
+    <li><strong>"Too many accounts" on join:</strong> Verify real player IPs are forwarded properly (especially behind TCPShield/reverse proxies) or raise <code>antibot.accounts.limit</code> in <code>flamecord.yml</code>.</li>
+    <li><strong>Legitimate player blocked:</strong> Whitelist them immediately with <code>/flamecord whitelist add &lt;name|ip&gt;</code>.</li>
+  </ul>
+
+  <h2 id="firewall-permissions">ipset / iptables Permission Errors</h2>
+  <p>In Docker or non-root Pterodactyl containers without <code>CAP_NET_ADMIN</code>, Linux <code>ipset</code> commands cannot modify kernel tables. Set <code>antibot.firewall.ipset: false</code> in <code>flamecord.yml</code>—FlameCord will still drop blocked connections in Netty without calling <code>ipset</code>.</p>
+
+  <h2 id="console-exceptions">Diagnosing Console Errors</h2>
+  <p>By default, <code>logger.exceptions: false</code> suppresses noisy stacktraces. To debug a misbehaving plugin, temporarily set <code>logger.exceptions: true</code> and <code>logger.detailed-connect-errors: true</code> in <code>flamecord.yml</code> and run <code>/flamecord reload</code>.</p>
+</DocsLayout>

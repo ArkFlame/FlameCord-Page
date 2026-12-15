@@ -1,0 +1,141 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import { SITE } from '@/data/site';
+
+const startScript = `java -Xms512M -Xmx512M -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -jar FlameCord.jar`;
+---
+
+<BaseLayout
+  title="Download FlameCord 3.0.0"
+  description="Download FlameCord 3.0.0 from BuiltByBit. Supports Minecraft 1.7.x through 26.x on Java 8 through Java 25+."
+>
+  <section class="section">
+    <div class="container">
+      <div class="dl-hero">
+        <span class="badge badge-accent">Version 3.0.0</span>
+        <h1>Download FlameCord 3.0.0</h1>
+        <p>Get the official release on BuiltByBit, or explore VeloFlame for Velocity-based networks.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card dl-card dl-primary">
+          <span class="badge badge-accent">Official Release</span>
+          <h2>FlameCord 3.0.0</h2>
+          <p>Full BungeeCord &amp; Waterfall fork with per-server Velocity modern forwarding, ServerManager, ConfigManager, Dialog GUIs, Adventure MiniMessage, and 12-layer AntiBot.</p>
+          <ul class="specs-list">
+            <li><strong>Minecraft:</strong> 1.7.x – 26.x (Protocols 4 – 777)</li>
+            <li><strong>Java:</strong> Java 8 – Java 25+ (compiled to Java 8 bytecode)</li>
+            <li><strong>Build:</strong> Gradle 9.9.2 ShadowJar (<code>FlameCord.jar</code>)</li>
+            <li><strong>Discount Code:</strong> <code>{SITE.discountCode}</code> (10% off)</li>
+          </ul>
+          <div class="dl-actions">
+            <a href={SITE.links.download} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Download on BuiltByBit →
+            </a>
+            <button type="button" class="btn btn-secondary" data-copy-code={SITE.discountCode}>
+              <span>Copy 10% Code ({SITE.discountCode})</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card dl-card">
+          <span class="badge badge-info">Companion Proxy</span>
+          <h2>VeloFlame</h2>
+          <p>Looking for a Velocity-native security and performance solution from ArkFlame Development? Check out VeloFlame.</p>
+          <ul class="specs-list">
+            <li><strong>Platform:</strong> Velocity Proxy Ecosystem</li>
+            <li><strong>Support:</strong> Official ArkFlame Discord</li>
+            <li><strong>Source &amp; Docs:</strong> Active updates &amp; community support</li>
+          </ul>
+          <div class="dl-actions">
+            <a href={SITE.links.veloflame} target="_blank" rel="noopener noreferrer" class="btn btn-veloflame">
+              Visit VeloFlame →
+            </a>
+            <a href={SITE.links.discord} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Join Discord
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card quickstart-card">
+        <h2>Quick Start Command</h2>
+        <p>Place <code>FlameCord.jar</code> in an empty directory and start it with:</p>
+        <CodeBlock code={startScript} lang="bash" filename="start.sh" />
+        <p class="quickstart-links">
+          Next: <a href="/docs/installation">Installation Guide</a> · <a href="/docs/initial-setup">Initial Setup</a> · <a href="/docs/migration">Migrating from 2.x</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dl-hero {
+    text-align: center;
+    max-width: 68ch;
+    margin: 0 auto 3rem;
+  }
+  .dl-hero h1 {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    margin: 0.6rem 0 0.6rem;
+  }
+  .dl-hero p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.06rem;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .dl-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .dl-primary {
+    border-color: rgba(239, 68, 68, 0.45);
+  }
+  .dl-card h2 {
+    margin: 0.75rem 0 0.5rem;
+  }
+  .dl-card p {
+    color: var(--text-muted);
+    margin: 0 0 1.25rem;
+  }
+  .specs-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+  .dl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .quickstart-card h2 {
+    margin: 0 0 0.5rem;
+  }
+  .quickstart-card p {
+    color: var(--text-secondary);
+    margin: 0 0 0.75rem;
+  }
+  .quickstart-links {
+    margin-bottom: 0 !important;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 820px) {
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

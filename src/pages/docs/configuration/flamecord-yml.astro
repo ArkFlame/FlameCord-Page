@@ -1,0 +1,74 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import ConfigReferenceTable from '@/components/ConfigReferenceTable.astro';
+import { getConfigOptions } from '@/data/config-docs';
+
+const options = getConfigOptions('flamecord.yml');
+
+const headings = [
+  { depth: 2, slug: 'options', text: 'All flamecord.yml Options' },
+  { depth: 2, slug: 'example', text: 'Example flamecord.yml Snippet' },
+];
+
+const exampleYaml = `config-version: 3.0
+review-reminder:
+  enabled: true
+tcp-fast-open: 3
+allow-invalid-names: false
+large-payloads: false
+chained-proxy-support: false
+chained-proxy:
+  support-downstream: false
+logger:
+  initialhandler: false
+  exceptions: false
+  dump: false
+  haproxy: false
+  detailed-connect-errors: true
+optimistic-exceptions:
+  enabled: true
+  default:
+    threshold: 1
+    period: 60000
+  client-chat-acknowledgement:
+    threshold: 1
+    period: 1000
+balancer:
+  enabled: false
+  on-join: true
+  fallback: true
+  lobby-command: true
+  command-blacklist:
+    - auth
+  servers:
+    - lobby
+antibot:
+  firewall:
+    enabled: true
+    time: 60
+    ipset: true
+    whitelist:
+      - 127.0.0.1
+  ratelimit:
+    enabled: true
+    firewall: true
+    connections-per-second: 3
+    pings-per-second: 8
+  limbo:
+    enabled: true
+    timeout: 30
+    captcha-count: 100`;
+---
+
+<DocsLayout
+  title="flamecord.yml Reference"
+  description="All 147 configuration options in flamecord.yml: AntiBot, Custom MOTD, Maintenance, Load Balancer, Logger, and Optimistic Exceptions."
+  headings={headings}
+>
+  <h2 id="options">All flamecord.yml Options</h2>
+  <ConfigReferenceTable options={options} filterId="cfg-flamecord-yml" />
+
+  <h2 id="example">Example flamecord.yml Snippet</h2>
+  <CodeBlock code={exampleYaml} lang="yaml" filename="flamecord.yml" />
+</DocsLayout>

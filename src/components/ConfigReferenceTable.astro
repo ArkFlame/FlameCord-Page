@@ -1,0 +1,140 @@
+---
+import type { ConfigOptionDoc } from '@/data/config-docs';
+
+interface Props {
+  options: ConfigOptionDoc[];
+  filterId?: string;
+}
+
+const { options, filterId = 'cfg-filter' } = Astro.props;
+
+function formatDefault(val: unknown): string {
+  if (val === null || val === undefined) return 'auto / none';
+  if (typeof val === 'string') return val === '' ? '""' : val;
+  if (Array.isArray(val)) return val.length === 0 ? '[]' : JSON.stringify(val);
+  if (typeof val === 'object') return '(object)';
+  return String(val);
+}
+---
+
+<div class="cfg-toolbar">
+  <input
+    type="search"
+    class="cfg-search"
+    id={filterId}
+    placeholder="Filter options by key or description..."
+    aria-label="Filter configuration options"
+  />
+  <span class="cfg-count">{options.length} options</span>
+</div>
+
+<div class="table-wrap">
+  <table class="cfg-table" data-cfg-table={filterId}>
+    <thead>
+      <tr>
+        <th>Option Key</th>
+        <th>Type &amp; Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {options.map((opt) => (
+        <tr data-cfg-row={`${opt.key} ${opt.description}`.toLowerCase()}>
+          <td class="cfg-key-cell">
+            <code>{opt.key || '""'}</code>
+            <div class="cfg-badges">
+              {opt.newIn30 && <span class="badge badge-accent">3.0</span>}
+              {opt.deprecated && <span class="badge badge-warning">Deprecated</span>}
+              {opt.readOnly && <span class="badge">Read-Only</span>}
+              {opt.restartRequired ? (
+                <span class="badge badge-warning">Restart</span>
+              ) : (
+                <span class="badge badge-success">Live</span>
+              )}
+            </div>
+          </td>
+          <td class="cfg-default-cell">
+            <span class="badge">{opt.type}</span>
+            <div style="margin-top:0.35rem;"><code>{formatDefault(opt.defaultValue)}</code></div>
+          </td>
+          <td>
+            <p class="cfg-desc">{opt.description}</p>
+            {opt.acceptedValues && (
+              <p class="cfg-accepted">Accepted: <code>{opt.acceptedValues}</code></p>
+            )}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<script define:vars={{ filterId }}>
+  const input = document.getElementById(filterId);
+  const table = document.querySelector(`[data-cfg-table="${filterId}"]`);
+  if (input && table) {
+    const rows = table.querySelectorAll('tbody tr');
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      rows.forEach((row) => {
+        const hay = row.getAttribute('data-cfg-row') || '';
+        row.style.display = !q || hay.includes(q) ? '' : 'none';
+      });
+    });
+  }
+</script>
+
+<style>
+  .cfg-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1rem 0 0.85rem;
+  }
+  .cfg-search {
+    flex: 1;
+    max-width: 420px;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+  .cfg-count {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .cfg-key-cell {
+    min-width: 150px;
+  }
+  .cfg-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+  }
+  .cfg-default-cell code {
+    display: inline-block;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cfg-table :global(th),
+  .cfg-table :global(td) {
+    padding: 0.65rem 0.75rem;
+  }
+  .cfg-desc {
+    margin: 0 !important;
+    font-size: 0.89rem;
+  }
+  .cfg-accepted {
+    margin: 0.3rem 0 0 !important;
+    font-size: 0.8rem;
+    color: var(--text-muted) !important;
+  }
+</style>

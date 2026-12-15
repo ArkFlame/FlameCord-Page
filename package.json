@@ -1,0 +1,23 @@
+{
+  "name": "flamecord-page",
+  "type": "module",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro sync && tsc --noEmit && astro build",
+    "preview": "astro preview",
+    "sync:flamecord": "node scripts/sync-flamecord.mjs",
+    "validate": "node scripts/validate-docs.mjs",
+    "test": "npm run build && npm run validate"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "js-yaml": "^5.6.0",
+    "@types/js-yaml": "^4.0.9"
+  }
+}

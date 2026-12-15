@@ -1,0 +1,78 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import { COMMANDS } from '@/data/commands';
+
+const headings = [
+  { depth: 2, slug: 'summary-table', text: 'All Registered Commands' },
+  { depth: 2, slug: 'flamecord-subcommands', text: '/flamecord Subcommands' },
+  { depth: 2, slug: 'servermanager-subcommands', text: '/servermanager Subcommands' },
+];
+
+const flamecordCmd = COMMANDS.find((c) => c.name === 'flamecord')!;
+const smCmd = COMMANDS.find((c) => c.name === 'servermanager')!;
+---
+
+<DocsLayout
+  title="Command Reference"
+  description="Complete reference of all 18 FlameCord 3.0.0 and built-in BungeeCord commands, subcommands, aliases, and permissions."
+  headings={headings}
+>
+  <h2 id="summary-table">All Registered Commands</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Command</th><th>Aliases</th><th>Permission</th><th>Module</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        {COMMANDS.map((cmd) => (
+          <tr>
+            <td>
+              <code>/{cmd.name}</code>
+              {cmd.newIn30 && <span class="badge badge-accent" style="margin-left:0.35rem;">3.0</span>}
+            </td>
+            <td>{cmd.aliases.length ? cmd.aliases.map((a) => <code>/{a}</code>) : '—'}</td>
+            <td>{cmd.permission ? <code>{cmd.permission}</code> : 'None'}</td>
+            <td><code>{cmd.module}</code></td>
+            <td>{cmd.description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="flamecord-subcommands">/flamecord Subcommands</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Syntax</th><th>Permission</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        {flamecordCmd.subcommands.map((sub) => (
+          <tr>
+            <td><code>{sub.syntax}</code></td>
+            <td>{sub.permission ? <code>{sub.permission}</code> : 'None'}</td>
+            <td>{sub.description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="servermanager-subcommands">/servermanager Subcommands</h2>
+  <p>Aliases: <code>/sm</code>, <code>/srvmanager</code> · Required Permission: <code>flamecord.servermanager</code></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Syntax</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        {smCmd.subcommands.map((sub) => (
+          <tr>
+            <td><code>{sub.syntax}</code></td>
+            <td>{sub.description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</DocsLayout>

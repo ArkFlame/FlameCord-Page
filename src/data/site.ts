@@ -1,0 +1,31 @@
+export const SITE = {
+  name: 'FlameCord',
+  version: '3.0.0',
+  tagline: 'The Most Powerful, Secure & Lightweight BungeeCord Fork',
+  description:
+    'FlameCord 3.0.0 is a high-performance BungeeCord & Waterfall fork with per-server Velocity modern forwarding, in-game Server & Configuration Managers, Native Dialog GUIs, Adventure MiniMessage, and 12-layer AntiBot protection.',
+  url: 'https://flamecord.com',
+  author: 'ArkFlame Development',
+  links: {
+    download: 'https://builtbybit.com/resources/flamecord-ultimate-anti-bot-solution.13492/',
+    veloflame: 'https://veloflame.com',
+    discord: 'https://discord.gg/gF36AT3',
+    github: 'https://github.com/ArkFlame/FlameCord',
+    githubOrg: 'https://github.com/arkflame/',
+    twitter: 'https://twitter.com/arkflame',
+    reddit: 'https://www.reddit.com/r/FlameCord/',
+    instagram: 'https://www.instagram.com/FlameCordMC/',
+    tiktok: 'https://www.tiktok.com/@flamecordmc',
+    youtube: 'https://www.youtube.com/@LinsaFTW',
+  },
+  discountCode: '152552-WEB',
+  nav: [
+    { label: 'Home', href: '/' },
+    { label: 'Features', href: '/features' },
+    { label: 'Docs', href: '/docs' },
+    { label: 'Config', href: '/docs/configuration' },
+    { label: 'Changelog', href: '/changelog' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'FAQ', href: '/faq' },
+  ],
+} as const;

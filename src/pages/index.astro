@@ -1,0 +1,884 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+
+const antibotCheckTags = [
+  'Accounts', 'Country', 'FastChat', 'Latency', 'Limbo', 'Lockdown',
+  'Nickname', 'Packets VLS', 'Password', 'Ratelimit', 'Reconnect', 'ProxyCheck',
+];
+
+const reviews = [
+  { author: 'Eagle Studios', text: 'This is the best BungeeCord fork I’ve ever used. It’s stable, has all the features you need, and I’ve never had any problems with it.' },
+  { author: 'Kalle001', text: 'Many players experienced high ping with normal BungeeCord... since I started using FlameCord, this issue has been resolved.' },
+  { author: 'Senoia', text: 'Thank you for the very active support on your Discord server. FlameCord is reassuring, very good, and worth the price.' },
+];
+---
+
+<BaseLayout>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('/assets/images/bg.webp');" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner animate-fade-up">
+      <a href="/changelog" class="era-banner">
+        <span class="badge badge-accent">RELEASE 3.0.0</span>
+        <span class="era-sep" aria-hidden="true">·</span>
+        <span class="era-new">Successor to 2.x.x — Now Available</span>
+        <span class="era-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <h1 class="hero-title">
+        FlameCord <span class="gradient-text">3.0.0</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        <span class="strike">Possibly</span> The most <span id="typewriter" class="typewriter-word">Powerful</span> BungeeCord Fork
+      </p>
+
+      <p class="hero-desc">
+        Enterprise DDoS &amp; AntiBot mitigation, native Libdeflate compression, per-server Velocity modern forwarding, and live in-game management for <strong>MC 1.7.x – 26.x</strong> on <strong>Java 8 – 25+</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/download" class="btn btn-primary hero-btn-main">Download 3.0.0</a>
+        <a href="/docs" class="btn btn-secondary">Documentation</a>
+        <a href={SITE.links.veloflame} target="_blank" rel="noopener noreferrer" class="btn btn-veloflame">Get VeloFlame</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <strong>1.7.x – 26.x</strong>
+          <span>Minecraft</span>
+        </div>
+        <div class="stat-item">
+          <strong>Java 8 – 25+</strong>
+          <span>Multi-JVM</span>
+        </div>
+        <div class="stat-item">
+          <strong>12 Layers</strong>
+          <span>AntiBot</span>
+        </div>
+        <div class="stat-item">
+          <strong>Libdeflate</strong>
+          <span>Compression</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.0.0 SHOWCASE -->
+  <section class="section" id="release-3">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge badge-accent">Major Release</span>
+        <h2>What’s New in FlameCord 3.0.0</h2>
+        <p>Zero-restart management, Velocity modern forwarding, and automatic config migration.</p>
+      </div>
+
+      <!-- INTERACTIVE 3.0.0 SHOWCASE -->
+      <div class="card card-hover showcase-box" style="margin-top: 0;">
+        <div class="showcase-header">
+          <div>
+            <span class="badge badge-accent">Live Preview</span>
+            <h3>FlameCord 3.0.0 in Action</h3>
+          </div>
+          <div class="showcase-tabs" role="tablist" aria-label="FlameCord 3.0.0 feature previews">
+            <button type="button" class="tab-btn active" data-tab="forwarding">Forwarding</button>
+            <button type="button" class="tab-btn" data-tab="servermanager">/servermanager</button>
+            <button type="button" class="tab-btn" data-tab="settings">/flamecord settings</button>
+            <button type="button" class="tab-btn" data-tab="minimessage">MiniMessage</button>
+          </div>
+        </div>
+
+        <div class="showcase-body">
+          <div class="showcase-panel active" data-panel="forwarding">
+            <div class="showcase-info">
+              <h4>Mix MODERN, BUNGEEGUARD, LEGACY &amp; NONE</h4>
+              <p>Run Paper 1.21+ backends with HMAC-SHA256 Velocity Modern Forwarding alongside legacy 1.8.8 servers—all from one proxy.</p>
+              <a href="/docs/velocity-forwarding" class="card-link">Read Velocity Forwarding Guide →</a>
+            </div>
+            <div class="showcase-window">
+              <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-title">config.yml</span></div>
+              <pre class="showcase-code"><code>{`forwarding:
+  default-mode: MODERN
+  default-secret-file: forwarding.secret
+
+servers:
+  lobby:
+    address: 127.0.0.1:25566
+    forwarding:
+      mode: MODERN
+  minigames-1_8:
+    address: 127.0.0.1:25567
+    forwarding:
+      mode: LEGACY`}</code></pre>
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="servermanager" hidden>
+            <div class="showcase-info">
+              <h4>Zero-Restart Server Management + Audit Logs</h4>
+              <p>Add, edit, or remove servers live with Native Minecraft Dialog GUIs (1.21.6+) and automatic <code>.flamecord/servermanager-actions.log</code> auditing.</p>
+              <a href="/docs/server-manager" class="card-link">Read Server Manager Guide →</a>
+            </div>
+            <div class="showcase-window">
+              <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-title">proxy console</span></div>
+              <pre class="showcase-code"><code>{`> /servermanager gui
+> /servermanager add survival 127.0.0.1 25568 MODERN
+[FlameCord] Added 'survival' (127.0.0.1:25568, mode=MODERN)
+[FlameCord] Whitelisted 127.0.0.1 in AntiBot firewall
+[FlameCord] Saved config.yml & logged to servermanager-actions.log`}</code></pre>
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="settings" hidden>
+            <div class="showcase-info">
+              <h4>In-Game Configuration Manager</h4>
+              <p>Browse and edit <code>config.yml</code>, <code>flamecord.yml</code>, <code>waterfall.yml</code>, and <code>messages.yml</code> with comment preservation and secret redaction.</p>
+              <a href="/docs/configuration-manager" class="card-link">Read Config Manager Guide →</a>
+            </div>
+            <div class="showcase-window">
+              <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-title">dialog gui</span></div>
+              <pre class="showcase-code"><code>{`> /flamecord settings
+Discovered: config.yml, waterfall.yml, flamecord.yml, modules.yml, messages.yml
+[Dialog GUI] Editing antibot.ratelimit.connections-per-second
+  Type: INTEGER | Current: 3 | Scope: Live Reload
+  Updated to 5 -> Live reloaded FlameCordConfiguration!`}</code></pre>
+            </div>
+          </div>
+
+          <div class="showcase-panel" data-panel="minimessage" hidden>
+            <div class="showcase-info">
+              <h4>Kyori Adventure 4.21.0 + Auto-Downsampling</h4>
+              <p>Use gradients and <code>&lt;#RRGGBB&gt;</code> hex colors everywhere. Legacy <code>&amp;</code>/<code>§</code> codes auto-migrate with <code>.pre-minimessage.bak</code> backups.</p>
+              <a href="/docs/adventure-minimessage" class="card-link">Read MiniMessage Guide →</a>
+            </div>
+            <div class="showcase-window">
+              <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-title">flamecord.yml</span></div>
+              <pre class="showcase-code"><code>{`custom-motd:
+  motd:
+    enabled: true
+    motds:
+      - |-
+        <gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#94A3B8>•</#94A3B8> <#F1F5F9>3.0.0</#F1F5F9>
+        <#94A3B8>Online:</#94A3B8> <#F87171>%onlineplayers%</#F87171>/<#F87171>%maxplayers%</#F87171>`}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARKS -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge">Performance</span>
+        <h2>Built for Speed &amp; Efficiency</h2>
+        <p>Native Libdeflate compression, Epoll/io_uring, and lower CPU &amp; RAM overhead.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-hover bench-card">
+          <div class="bench-head">
+            <h3>CPU Usage (%) — Lower is Better</h3>
+            <span class="badge badge-success">-51% vs Waterfall</span>
+          </div>
+          <div class="bench-bars">
+            <div class="bench-row">
+              <div class="bench-label"><span>FlameCord</span><strong>1.18%</strong></div>
+              <div class="bench-track"><div class="bench-fill bench-flame" style="width: 49%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-label"><span>Velocity</span><strong>1.40%</strong></div>
+              <div class="bench-track"><div class="bench-fill bench-vel" style="width: 58%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-label"><span>Waterfall</span><strong>2.40%</strong></div>
+              <div class="bench-track"><div class="bench-fill bench-wf" style="width: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-hover bench-card">
+          <div class="bench-head">
+            <h3>RAM Usage (MB) — Lower is Better</h3>
+            <span class="badge badge-success">-44% vs Velocity</span>
+          </div>
+          <div class="bench-bars">
+            <div class="bench-row">
+              <div class="bench-label"><span>FlameCord</span><strong>170 MB</strong></div>
+              <div class="bench-track"><div class="bench-fill bench-flame" style="width: 56%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-label"><span>Waterfall</span><strong>179 MB</strong></div>
+              <div class="bench-track"><div class="bench-fill bench-wf" style="width: 59%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-label"><span>Velocity</span><strong>303 MB</strong></div>
+              <div class="bench-track"><div class="bench-fill bench-vel" style="width: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-cta">
+        <a href="/features" class="btn btn-secondary">View All FlameCord 3.0.0 Features →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTIBOT 12 LAYERS (COMPACT) -->
+  <section class="section" id="antibot">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge badge-accent">12-Layer Defense</span>
+        <h2>Built-In AntiBot &amp; DDoS Protection</h2>
+        <p>Kernel <code>ipset</code> firewall, Limbo Map-Art CAPTCHA, 36+ proxy feeds, and live <code>/flamecord settings</code>.</p>
+      </div>
+
+      <div class="antibot-pills" style="margin-top: 0;">
+        {antibotCheckTags.map((tag) => (
+          <span class="badge">{tag}</span>
+        ))}
+        <a href="/docs/antibot-security" class="badge badge-accent">Explore Security Docs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOUNT -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="card card-hover discount-banner">
+        <div>
+          <span class="badge badge-success">10% Off</span>
+          <h2>Get FlameCord 3.0.0 with 10% Off</h2>
+          <p>Use this official discount code at checkout on BuiltByBit.</p>
+        </div>
+        <div class="discount-actions">
+          <code class="discount-code">{SITE.discountCode}</code>
+          <button type="button" class="btn btn-primary" data-copy-code={SITE.discountCode}>
+            <span>Copy Code</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section section-alt" id="community">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge">Community</span>
+        <h2>Trusted by Server Owners Worldwide</h2>
+        <p>More than 100 five-star reviews across 9,000+ downloads.</p>
+      </div>
+
+      <div class="reviews-grid">
+        {reviews.map((r) => (
+          <div class="card card-hover review-card">
+            <div class="review-head">
+              <img src="/assets/images/reviews/user.png" alt={r.author} width="36" height="36" loading="lazy" />
+              <div>
+                <strong>{r.author}</strong>
+                <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              </div>
+              <span class="badge review-verified">Verified</span>
+            </div>
+            <p>“{r.text}”</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="card card-hover final-cta">
+        <div>
+          <h2>Ready to Upgrade to FlameCord 3.0.0?</h2>
+          <p>Explore the 348-option Configuration Reference, or join our Discord for support.</p>
+        </div>
+        <div class="final-cta-btns">
+          <a href="/docs" class="btn btn-primary">Explore Docs</a>
+          <a href={SITE.links.discord} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Join Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Zero-layout-shift smooth slogan word transition
+  const el = document.getElementById('typewriter');
+  if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = ['Powerful', 'Efficient', 'Lightweight', 'Strong', 'Unbreakable'];
+    let idx = 0;
+    setInterval(() => {
+      el.classList.add('is-swapping');
+      setTimeout(() => {
+        idx = (idx + 1) % words.length;
+        el.textContent = words[idx];
+        el.classList.remove('is-swapping');
+      }, 220);
+    }, 2600);
+  }
+
+  // Interactive 3.0.0 Showcase Tabs
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      panels.forEach((p) => {
+        const match = p.getAttribute('data-panel') === target;
+        p.hidden = !match;
+        p.classList.toggle('active', match);
+      });
+    });
+  });
+</script>
+
+<style>
+  .era-banner {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+    max-width: 100%;
+    padding: 0.36rem 0.9rem;
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.4rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .era-banner:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+  }
+  .era-sep {
+    color: var(--text-muted);
+  }
+  .era-arrow {
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+  .era-new {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 5.5rem 0 4.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.14;
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 78%);
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(920px, 100%);
+    height: 440px;
+    background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.22) 0%, rgba(255, 65, 108, 0.06) 45%, transparent 72%);
+    pointer-events: none;
+  }
+  :global([data-theme='light']) .hero-bg {
+    opacity: 0.08;
+  }
+  .hero-inner {
+    position: relative;
+    text-align: center;
+    max-width: 820px;
+  }
+  .hero-pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    max-width: 100%;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.83rem;
+    margin-bottom: 1.4rem;
+  }
+  .hero-pill:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+  }
+  .hero-title {
+    font-size: clamp(2.1rem, 7vw, 4.4rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.9rem;
+  }
+  .hero-subtitle {
+    font-size: clamp(0.98rem, 3.2vw, 1.42rem);
+    color: var(--text-secondary);
+    margin: 0 0 1.1rem;
+    font-weight: 600;
+  }
+  .strike {
+    text-decoration: line-through;
+    color: var(--accent-primary);
+  }
+  .typewriter-word {
+    display: inline-block;
+    min-width: 11.2ch;
+    text-align: center;
+    color: var(--text-primary);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .typewriter-word.is-swapping {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .hero-desc {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    max-width: 60ch;
+    margin: 0 auto 2rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1.1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+  }
+  .stat-item strong {
+    display: block;
+    font-size: 1.08rem;
+    color: var(--text-primary);
+  }
+  .stat-item span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .section-alt {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .section-head {
+    text-align: center;
+    max-width: 64ch;
+    margin: 0 auto 2.75rem;
+  }
+  .section-head h2 {
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    margin: 0.6rem 0 0.65rem;
+    letter-spacing: -0.02em;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .release-card {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+  }
+  .release-card h3 {
+    margin: 0.75rem 0 0.45rem;
+    font-size: 1.1rem;
+  }
+  .release-card p {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    flex: 1;
+  }
+  .card-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+
+  /* Interactive Showcase */
+  .showcase-box {
+    margin-top: 1.75rem;
+    padding: 1.65rem;
+    border-color: rgba(239, 68, 68, 0.28);
+  }
+  .showcase-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .showcase-header h3 {
+    margin: 0.45rem 0 0;
+    font-size: 1.28rem;
+  }
+  .showcase-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .tab-btn {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .tab-btn.active,
+  .tab-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+  }
+  .showcase-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .showcase-panel > * {
+    min-width: 0;
+  }
+  .showcase-panel[hidden] {
+    display: none;
+  }
+  .showcase-info h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+  }
+  .showcase-info p {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+  .showcase-window {
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-code);
+  }
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.9rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .window-bar .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .window-bar .dot:nth-child(1) { background: #ef4444; }
+  .window-bar .dot:nth-child(2) { background: #f59e0b; }
+  .window-bar .dot:nth-child(3) { background: #22c55e; }
+  .window-title {
+    margin-left: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+  .showcase-code {
+    padding: 1rem 1.15rem;
+    font-size: 0.83rem;
+    color: var(--text-primary);
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .feature-card h3 {
+    margin: 0.85rem 0 0.4rem;
+    font-size: 1.08rem;
+  }
+  .feature-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.91rem;
+  }
+  .center-cta {
+    text-align: center;
+    margin-top: 2.25rem;
+  }
+
+  .bench-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .bench-head h3,
+  .bench-card h3 {
+    margin: 0;
+    font-size: 1.06rem;
+  }
+  .bench-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .bench-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+  .bench-track {
+    height: 12px;
+    border-radius: 999px;
+    background: var(--bg-tertiary);
+    overflow: hidden;
+  }
+  .bench-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .bench-flame { background: var(--accent-gradient); }
+  .bench-vel { background: #3b82f6; }
+  .bench-wf { background: #eab308; }
+
+  .antibot-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.45rem;
+  }
+  .antibot-title h3 {
+    margin: 0;
+    font-size: 1.04rem;
+  }
+  .antibot-card p {
+    margin: 0;
+    font-size: 0.91rem;
+    color: var(--text-muted);
+  }
+  .antibot-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .discount-banner,
+  .final-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-color: rgba(239, 68, 68, 0.35);
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--accent-soft) 100%);
+  }
+  .discount-banner h2,
+  .final-cta h2 {
+    margin: 0.45rem 0 0.25rem;
+    font-size: 1.42rem;
+  }
+  .discount-banner p,
+  .final-cta p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .discount-actions,
+  .final-cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .discount-code {
+    font-size: 1.12rem;
+    font-weight: 700;
+    padding: 0.55rem 0.95rem;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .review-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .review-head img {
+    border-radius: 50%;
+  }
+  .review-verified {
+    margin-left: auto;
+    font-size: 0.7rem;
+  }
+  .stars {
+    color: #facc15;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+  .review-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .blog-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+  }
+  .blog-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .blog-body {
+    padding: 1.25rem;
+  }
+  .blog-body h3 {
+    margin: 0.6rem 0 0.4rem;
+    font-size: 1.06rem;
+  }
+  .blog-body p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.89rem;
+  }
+
+  @media (max-width: 960px) {
+    .grid-3,
+    .reviews-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .showcase-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      padding: 2.1rem 0 2.25rem;
+    }
+    .grid-2,
+    .grid-3,
+    .reviews-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-pill {
+      border-radius: 999px;
+      font-size: 0.76rem;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      margin-bottom: 0.55rem;
+    }
+    .hero-subtitle {
+      margin-bottom: 0.75rem;
+    }
+    .hero-desc {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 1.35rem;
+    }
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.35rem;
+    }
+    .hero-btn-main {
+      grid-column: 1 / -1;
+    }
+    .hero-actions .btn {
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+    }
+    .hero-stats {
+      gap: 0.65rem;
+      padding: 0.8rem;
+    }
+    .showcase-box {
+      padding: 1.1rem;
+    }
+    .showcase-tabs {
+      gap: 0.35rem;
+    }
+    .tab-btn {
+      padding: 0.34rem 0.65rem;
+      font-size: 0.76rem;
+    }
+  }
+</style>

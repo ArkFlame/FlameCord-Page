@@ -1,0 +1,2879 @@
+{
+  "generatedAt": "2026-12-15T07:31:18.672Z",
+  "version": "3.0.0",
+  "javaTarget": 8,
+  "javaToolchain": 25,
+  "gradleVersion": "9.9.2",
+  "supportedMinecraftVersions": [
+    "1.7.x",
+    "1.8.x",
+    "1.9.x",
+    "1.10.x",
+    "1.11.x",
+    "1.12.x",
+    "1.13.x",
+    "1.14.x",
+    "1.15.x",
+    "1.16.x",
+    "1.17.x",
+    "1.18.x",
+    "1.19.x",
+    "1.20.x",
+    "1.21.x",
+    "26.x"
+  ],
+  "configs": {
+    "config.yml": [
+      {
+        "key": "config-version",
+        "type": "READ_ONLY",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": true
+      },
+      {
+        "key": "timeout",
+        "type": "INTEGER",
+        "defaultValue": 17000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "stats",
+        "type": "READ_ONLY",
+        "defaultValue": null,
+        "restartRequired": true,
+        "readOnly": true
+      },
+      {
+        "key": "online_mode",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "enforce_secure_profile",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "log_commands",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "log_pings",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "remote_ping_cache",
+        "type": "INTEGER",
+        "defaultValue": -1,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "player_limit",
+        "type": "INTEGER",
+        "defaultValue": -1,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "server_connect_timeout",
+        "type": "INTEGER",
+        "defaultValue": 5000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "remote_ping_timeout",
+        "type": "INTEGER",
+        "defaultValue": 5000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "connection_throttle",
+        "type": "INTEGER",
+        "defaultValue": 4000,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "connection_throttle_limit",
+        "type": "INTEGER",
+        "defaultValue": 3,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "ip_forward",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "forwarding.default-mode",
+        "type": "ENUM",
+        "defaultValue": "NONE",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "forwarding.default-secret-file",
+        "type": "STRING",
+        "defaultValue": "forwarding.secret",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "network_compression_threshold",
+        "type": "INTEGER",
+        "defaultValue": 256,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "prevent_proxy_connections",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "forge_support",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "reject_transfers",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "max_packets_per_second",
+        "type": "INTEGER",
+        "defaultValue": 4096,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "max_packets_data_per_second",
+        "type": "INTEGER",
+        "defaultValue": 33554432,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "disabled_commands",
+        "type": "LIST",
+        "defaultValue": [
+          "disabledcommandhere"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "permissions",
+        "type": "SECTION",
+        "defaultValue": {
+          "default": [
+            "bungeecord.command.server",
+            "bungeecord.command.list"
+          ],
+          "admin": [
+            "bungeecord.command.alert",
+            "bungeecord.command.end",
+            "bungeecord.command.ip",
+            "bungeecord.command.reload",
+            "bungeecord.command.kick",
+            "flamecord.*"
+          ]
+        },
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "groups",
+        "type": "SECTION",
+        "defaultValue": {
+          "md_5": [
+            "admin"
+          ]
+        },
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "listeners",
+        "type": "LIST",
+        "defaultValue": [
+          {
+            "host": "0.0.0.0:25577",
+            "motd": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Proxy Server</#F1F5F9>",
+            "max_players": 1,
+            "tab_size": 60,
+            "tab_list": "GLOBAL_PING",
+            "ping_passthrough": false,
+            "force_default_server": false,
+            "bind_local_address": true,
+            "proxy_protocol": false,
+            "query_enabled": false,
+            "query_port": 25577,
+            "priorities": [
+              "lobby"
+            ],
+            "forced_hosts": {
+              "pvp.md-5.net": "pvp"
+            }
+          }
+        ],
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "servers",
+        "type": "SECTION",
+        "defaultValue": {
+          "lobby": {
+            "motd": "&1Just another Waterfall - Forced Host",
+            "address": "localhost:25565",
+            "restricted": false
+          }
+        },
+        "restartRequired": false,
+        "readOnly": false
+      }
+    ],
+    "flamecord.yml": [
+      {
+        "key": "config-version",
+        "type": "DOUBLE",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": true
+      },
+      {
+        "key": "antibot.notifications.blocked-actionbar.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.latency.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.latency.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.latency.limit",
+        "type": "INTEGER",
+        "defaultValue": 900,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.latency.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.accounts.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.accounts.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.accounts.limit",
+        "type": "INTEGER",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.accounts.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.accounts.whitelist",
+        "type": "LIST",
+        "defaultValue": [
+          "Nickname"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.country.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.country.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.country.blacklist",
+        "type": "LIST",
+        "defaultValue": [
+          "CN",
+          "HK",
+          "RU",
+          "IN",
+          "TH",
+          "ID",
+          "DZ",
+          "VN",
+          "IR",
+          "PK"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.country.whitelist",
+        "type": "LIST",
+        "defaultValue": [],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.country.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.time",
+        "type": "INTEGER",
+        "defaultValue": 1000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.log_cooldown",
+        "type": "INTEGER",
+        "defaultValue": 1000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.repetition.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.repetition.chat",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.repetition.threshold",
+        "type": "INTEGER",
+        "defaultValue": 2,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.repetition.length",
+        "type": "INTEGER",
+        "defaultValue": 16,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.repetition.period",
+        "type": "INTEGER",
+        "defaultValue": 5000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.repetition.commands",
+        "type": "LIST",
+        "defaultValue": [
+          "/r",
+          "/reg",
+          "/register"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.repetition.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.fastchat.repetition.kick",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.firewall.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.firewall.exceptions",
+        "type": "LIST",
+        "defaultValue": [
+          "BadPacketException",
+          "QuietException",
+          "IllegalStateConfig",
+          "FastException"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.firewall.time",
+        "type": "INTEGER",
+        "defaultValue": 60,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.firewall.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.firewall.whitelist",
+        "type": "LIST",
+        "defaultValue": [
+          "127.0.0.1"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.firewall.ipset",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.nickname.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.nickname.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.nickname.blacklist",
+        "type": "LIST",
+        "defaultValue": [
+          "mcstorm",
+          "mcdown",
+          "mcbot",
+          "theresa_bot",
+          "dropbot",
+          "kingbot"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.nickname.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.password.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.password.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.password.limit",
+        "type": "INTEGER",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.password.login-commands",
+        "type": "LIST",
+        "defaultValue": [
+          "/login ",
+          "/l ",
+          "/register ",
+          "/reg "
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.password.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.ratelimit.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.ratelimit.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.ratelimit.connections-per-second",
+        "type": "INTEGER",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.ratelimit.pings-per-second",
+        "type": "INTEGER",
+        "defaultValue": 8,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.ratelimit.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.ratelimit.whitelist",
+        "type": "LIST",
+        "defaultValue": [
+          "127.0.0.1"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.attempts",
+        "type": "INTEGER",
+        "defaultValue": 2,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.ping-attempts",
+        "type": "INTEGER",
+        "defaultValue": 0,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.max-time",
+        "type": "INTEGER",
+        "defaultValue": 15000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.min-time",
+        "type": "INTEGER",
+        "defaultValue": 1000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.connections-trigger",
+        "type": "INTEGER",
+        "defaultValue": 1,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.seconds-active",
+        "type": "INTEGER",
+        "defaultValue": 5,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.geyser-bypass",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.reconnect.whitelist",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.packets.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.packets.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.packets.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.packets.debug",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.packets.vls-per-byte",
+        "type": "DOUBLE",
+        "defaultValue": 0.0017,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.packets.vls-per-packet",
+        "type": "DOUBLE",
+        "defaultValue": 0.01,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.packets.vls-to-kick",
+        "type": "DOUBLE",
+        "defaultValue": 100,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.packets.vls-to-cancel",
+        "type": "DOUBLE",
+        "defaultValue": 25,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.proxy.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.proxy.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.proxy.firewall",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.proxy.online-check",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.proxy.email",
+        "type": "STRING",
+        "defaultValue": "flamecord@gmail.com",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.proxy.whitelist",
+        "type": "LIST",
+        "defaultValue": [
+          "127.0.0.1"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.proxy.lists",
+        "type": "LIST",
+        "defaultValue": [
+          "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",
+          "https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt",
+          "https://raw.githubusercontent.com/scriptzteam/ProtonVPN-VPN-IPs/main/exit_ips.txt",
+          "https://raw.githubusercontent.com/mmpx12/proxy-list/master/ips-list.txt",
+          "https://check.torproject.org/torbulkexitlist?ip=1.1.1.1",
+          "https://cinsscore.com/list/ci-badguys.txt",
+          "https://lists.blocklist.de/lists/all.txt",
+          "https://blocklist.greensnow.co/greensnow.txt",
+          "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/stopforumspam_7d.ipset",
+          "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies.txt",
+          "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks4.txt",
+          "https://raw.githubusercontent.com/X4BNet/lists_vpn/refs/heads/main/output/vpn/ipv4.txt",
+          "https://raw.githubusercontent.com/X4BNet/lists_vpn/refs/heads/main/output/datacenter/ipv4.txt",
+          "https://raw.githubusercontent.com/TheSpeedX/SOCKS-List/master/http.txt",
+          "https://raw.githubusercontent.com/TheSpeedX/SOCKS-List/master/socks4.txt",
+          "https://raw.githubusercontent.com/TheSpeedX/SOCKS-List/master/socks5.txt",
+          "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/proxy.txt",
+          "https://raw.githubusercontent.com/dpangestuw/Free-Proxy/main/allive.txt",
+          "https://raw.githubusercontent.com/dpangestuw/Free-Proxy/main/http_proxies.txt",
+          "https://raw.githubusercontent.com/dpangestuw/Free-Proxy/main/socks4_proxies.txt",
+          "https://raw.githubusercontent.com/dpangestuw/Free-Proxy/main/socks5_proxies.txt",
+          "https://raw.githubusercontent.com/officialputuid/KangProxy/main/http/http.txt",
+          "https://raw.githubusercontent.com/officialputuid/KangProxy/main/https/https.txt",
+          "https://raw.githubusercontent.com/officialputuid/KangProxy/main/socks4/socks4.txt",
+          "https://raw.githubusercontent.com/officialputuid/KangProxy/main/socks5/socks5.txt",
+          "https://vakhov.github.io/fresh-proxy-list/http.txt",
+          "https://vakhov.github.io/fresh-proxy-list/https.txt",
+          "https://vakhov.github.io/fresh-proxy-list/socks4.txt",
+          "https://vakhov.github.io/fresh-proxy-list/socks5.txt",
+          "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies.json",
+          "https://raw.githubusercontent.com/Coocoobau/vpn-ip-lists/main/nordvpn-ips.txt",
+          "https://raw.githubusercontent.com/Coocoobau/vpn-ip-lists/main/protonvpn-ips.txt",
+          "https://raw.githubusercontent.com/Coocoobau/vpn-ip-lists/main/windscribevpn-ips.txt",
+          "https://raw.githubusercontent.com/scriptzteam/ProtonVPN-VPN-IPs/main/entry_ips.txt",
+          "http://az0-vpnip-public.oooninja.com/ip.txt",
+          "https://www.dan.me.uk/tornodes",
+          "https://raw.githubusercontent.com/avastel/proxy-bot-ips-lists/main/avastel-proxy-bot-ips-1day.txt",
+          "https://raw.githubusercontent.com/avastel/proxy-bot-ips-lists/main/avastel-proxy-bot-ips-blocklist-5days.txt",
+          "https://raw.githubusercontent.com/avastel/proxy-bot-ips-lists/main/avastel-proxy-bot-ips-blocklist-8days.txt"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.lockdown.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.lockdown.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.lockdown.duration",
+        "type": "INTEGER",
+        "defaultValue": 5000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.lockdown.period",
+        "type": "INTEGER",
+        "defaultValue": 5000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.lockdown.period-limit",
+        "type": "INTEGER",
+        "defaultValue": 4,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.log",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.whitelist",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.trigger.connections",
+        "type": "INTEGER",
+        "defaultValue": 2,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.trigger.period",
+        "type": "INTEGER",
+        "defaultValue": 5,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.trigger.seconds-active",
+        "type": "INTEGER",
+        "defaultValue": 5,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.dimension",
+        "type": "INTEGER",
+        "defaultValue": 0,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha-count",
+        "type": "INTEGER",
+        "defaultValue": 100,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.timeout",
+        "type": "INTEGER",
+        "defaultValue": 30,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.fonts",
+        "type": "LIST",
+        "defaultValue": [
+          "SANS_SERIF",
+          "SERIF",
+          "MONOSPACED"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.font-size-min",
+        "type": "INTEGER",
+        "defaultValue": 45,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.font-size-max",
+        "type": "INTEGER",
+        "defaultValue": 55,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.length-min",
+        "type": "INTEGER",
+        "defaultValue": 4,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.length-max",
+        "type": "INTEGER",
+        "defaultValue": 6,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.background",
+        "type": "STRING",
+        "defaultValue": "WHITE",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.foreground-min",
+        "type": "INTEGER",
+        "defaultValue": 50,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.foreground-max",
+        "type": "INTEGER",
+        "defaultValue": 205,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.line-random-color",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot.limbo.captcha.line-count",
+        "type": "INTEGER",
+        "defaultValue": 5,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.on-join",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.fallback",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.lobby-command",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.command-blacklist",
+        "type": "LIST",
+        "defaultValue": [
+          "auth"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.servers",
+        "type": "LIST",
+        "defaultValue": [
+          "lobby"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "chained-proxy-support",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "chained-proxy.support-downstream",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "review-reminder.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "logger.initialhandler",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "logger.exceptions",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "logger.dump",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "logger.haproxy",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "logger.detailed-connect-errors",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.motd.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.motd.server-placeholders",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.motd.motds",
+        "type": "LIST",
+        "defaultValue": [
+          "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#94A3B8>•</#94A3B8> <#F1F5F9>Proxy Server</#F1F5F9> <#94A3B8>(<#F87171>%onlineplayers%</#F87171>/<#F87171>%maxplayers%</#F87171>)</#94A3B8>\n<#94A3B8>Edit flamecord.yml · <#FB7185>HEX</#FB7185>"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.sample.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.sample.samples",
+        "type": "LIST",
+        "defaultValue": [
+          "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#94A3B8>•</#94A3B8> <#F1F5F9>Proxy Server</#F1F5F9> <#94A3B8>(<#F87171>%onlineplayers%</#F87171>/<#F87171>%maxplayers%</#F87171>)</#94A3B8>\n<#94A3B8>Edit flamecord.yml · <#FB7185>HEX</#FB7185>"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.protocol.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.protocol.name",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>Maintenance</bold></gradient>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.protocol.always-show",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.maxplayers.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.maxplayers.amount",
+        "type": "INTEGER",
+        "defaultValue": 1000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.maxplayers.justonemore",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.fakeplayers.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.fakeplayers.amount",
+        "type": "INTEGER",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "custom-motd.fakeplayers.mode",
+        "type": "ENUM",
+        "defaultValue": "DIVISION",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "tcp-fast-open",
+        "type": "INTEGER",
+        "defaultValue": 3,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "allow-invalid-names",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.on-join",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.fallback",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.lobby-command",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.command-blacklist",
+        "type": "LIST",
+        "defaultValue": [
+          "auth"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "balancer.servers",
+        "type": "LIST",
+        "defaultValue": [
+          "lobby"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "large-payloads",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "optimistic-exceptions.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "optimistic-exceptions.default.threshold",
+        "type": "INTEGER",
+        "defaultValue": 1,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "optimistic-exceptions.default.period",
+        "type": "INTEGER",
+        "defaultValue": 60000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "optimistic-exceptions.client-chat-acknowledgement.threshold",
+        "type": "INTEGER",
+        "defaultValue": 1,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "optimistic-exceptions.client-chat-acknowledgement.period",
+        "type": "INTEGER",
+        "defaultValue": 1000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "maintenance.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "maintenance.protocol",
+        "type": "MINIMESSAGE",
+        "defaultValue": "",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "maintenance.motd",
+        "type": "MINIMESSAGE",
+        "defaultValue": "",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "maintenance.sample",
+        "type": "LIST",
+        "defaultValue": [
+          "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>",
+          "<#F87171>Come back later.</#F87171>"
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "maintenance.kick",
+        "type": "MINIMESSAGE",
+        "defaultValue": "",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "maintenance.whitelist",
+        "type": "LIST",
+        "defaultValue": [
+          ""
+        ],
+        "restartRequired": false,
+        "readOnly": false
+      }
+    ],
+    "waterfall.yml": [
+      {
+        "key": "config-version",
+        "type": "DOUBLE",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": true
+      },
+      {
+        "key": "log_initial_handler_connections",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "game_version",
+        "type": "STRING",
+        "defaultValue": "",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "game_version",
+        "type": "STRING",
+        "defaultValue": "",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "use_netty_dns_resolver",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "throttling.tab_complete",
+        "type": "INTEGER",
+        "defaultValue": 1000,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "disable_modern_tab_limiter",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "disable_tab_list_rewrite",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "registered_plugin_channels_limit",
+        "type": "INTEGER",
+        "defaultValue": 128,
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "plugin_channel_name_limit",
+        "type": "INTEGER",
+        "defaultValue": 128,
+        "restartRequired": false,
+        "readOnly": false
+      }
+    ],
+    "modules.yml": [
+      {
+        "key": "config-version",
+        "type": "DOUBLE",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": true
+      },
+      {
+        "key": "alert.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "find.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "ip.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "list.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "perms.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "reload.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "send.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "server.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": true,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "slashserver.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": true,
+        "readOnly": false
+      },
+      {
+        "key": "reconnect.enabled",
+        "type": "BOOLEAN",
+        "defaultValue": false,
+        "restartRequired": true,
+        "readOnly": false
+      }
+    ],
+    "messages.yml": [
+      {
+        "key": "config-version",
+        "type": "DOUBLE",
+        "defaultValue": 3,
+        "restartRequired": false,
+        "readOnly": true
+      },
+      {
+        "key": "flamecord_reload",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>All configuration files have been successfully reloaded!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_reload_notice",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Reloaded. Restart the proxy to apply all changes safely.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_command_not_found",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Command not found.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_filter_reloading",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Security filter is reloading. Please reconnect shortly.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lightfall_required",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Install the Lightfall client mod to join this server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_help",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n<gradient:#FF416C:#DC2626><bold>FLAMECORD</bold></gradient> <#F87171>{0}</#F87171> <#64748B>•</#64748B> <#F1F5F9><bold>COMMANDS</bold></#F1F5F9>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/flamecord help'><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/flamecord help</#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Shows this message</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/flamecord reload'><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/flamecord reload</#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Reloads FlameCord files</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/flamecord stats'><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/flamecord stats</#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Toggle antibot stats</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/flamecord firewall '><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/flamecord firewall <add/remove> <ip></#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Firewall certain IPs</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/flamecord accounts '><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/flamecord accounts <add/remove/clear> <ip> [name]</#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Manage player accounts</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/flamecord whitelist '><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/flamecord whitelist <add/remove> <ip/name></#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Manage user whitelist</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/flamecord lockdown '><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/flamecord lockdown [start/stop/clear]</#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Manage lockdown mode</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/bplugins'><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/bplugins</#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Show the plugin list</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/bip '><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/bip <player></#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Show the IP and info of a player</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/bkick '><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/bkick <player> [reason]</#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Kick a player from the proxy</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <click:suggest_command:'/servermanager '><hover:show_text:'<#94A3B8>Click to suggest command</#94A3B8>'><#FB7185>/servermanager <add/remove/list></#FB7185></hover></click> <#64748B>-</#64748B> <#F1F5F9>Manage proxy servers ingame</#F1F5F9>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n <#64748B>»</#64748B> <click:open_url:'https://flamecord.com'><#FB7185><underlined>https://flamecord.com</underlined></#FB7185></click>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_nopermission",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You don't have permission to do this!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "alert",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#64748B>[</#64748B><gradient:#FF416C:#DC2626><bold>Alert</bold></gradient><#64748B>]</#64748B> <#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "already_connected",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You are already connected to this server!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "already_connected_proxy",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You are already connected to this proxy!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "already_connecting",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Already connecting to this server!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "command_list",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#EF4444><bold>[{0}]</bold></#EF4444> <#FB7185>({1})</#FB7185><#64748B>:</#64748B> <#F1F5F9>{2}</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "connect_kick",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Kicked whilst connecting to</#F87171> <#FB7185>{0}</#FB7185><#64748B>:</#64748B> <#F1F5F9>{1}</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "current_server",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>You are currently connected to <#F87171>{0}</#F87171>.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "fallback_kick",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Could not connect to a default or fallback server, please try again later</#F87171><#64748B>:</#64748B> <#FB7185>{0}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "fallback_lobby",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Could not connect to target server, you have been moved to a fallback server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "lost_connection",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Lost connection to server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "mojang_fail",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Error occurred while contacting login servers, are they down?</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "no_permission",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You do not have permission to execute this command!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "no_server",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>The specified server does not exist.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "no_server_permission",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You don't have permission to access this server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "outdated_client",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Outdated client! Please use <#FB7185>{0}</#FB7185></#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "outdated_server",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Outdated server! I'm still on <#FB7185>{0}</#FB7185></#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "proxy_full",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Server is full!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "restart",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Proxy restarting.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "server_list",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>You may connect to the following servers</#F1F5F9><#64748B>:</#64748B> <#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "server_went_down",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>The server you were previously on went down, you have been connected to a fallback server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "total_players",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Total players online</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "name_invalid",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Username contains invalid characters.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "ping_cannot_connect",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Can't connect to server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "offline_mode_player",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Not authenticated with Minecraft.net</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "secure_profile_required",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>A secure profile is required to join this server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "secure_profile_expired",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Secure profile expired.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "secure_profile_invalid",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Secure profile invalid.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "secure_profile_unsupported",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Outdated client, secure profile not supported. Please use <#FB7185>1.19</#FB7185> or newer.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "message_needed",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You must supply a message.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "error_occurred_player",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>An error occurred while parsing your message.</#F87171> <#94A3B8>(Hover for details)</#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "error_occurred_console",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>An error occurred while parsing your message</#F87171><#64748B>:</#64748B> <#FB7185>{0}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "server_command_hover_players",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#F87171>{0}</#F87171> <#F1F5F9>players</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "click_to_connect",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#FB7185>Click to connect to the server</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "username_needed",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Please follow this command by a user name.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "user_not_online",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>That user is not online.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "user_online_at",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>{0}</#F87171> <#F1F5F9>is online at</#F1F5F9> <#FB7185>{1}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "send_cmd_usage",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/send <server|player|all|current> <target></#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "player_only",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Only in-game players can use this command.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "you_got_summoned",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Summoned to <#F87171>{0}</#F87171> by <#FB7185>{1}</#FB7185>.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "command_perms_groups",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>You have the following groups</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "command_perms_permission",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#FB7185>{0}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "command_ip",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>IP of <#F87171>{0}</#F87171> is <#FB7185>{1}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "illegal_chat_characters",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Illegal characters in chat</#F87171> <#64748B>(</#64748B><#FB7185>{0}</#FB7185><#64748B>)</#64748B>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "kick_message",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You have been kicked off the proxy.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "reject_transfer",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Your transfer was rejected.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "packet_limit_kick",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You have sent too many packets.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "connect_kick_outdated_forge",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Your Forge build is outdated!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_latency",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Your ping is too high!</#F87171> <#64748B>(</#64748B><#FB7185>{0}ms</#FB7185><#64748B>)</#64748B>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_accounts",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You have too many accounts!</#F87171> <#64748B>(</#64748B><#FB7185>{0}</#FB7185><#64748B>)</#64748B>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_fastchat",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You are chatting too fast!</#F87171>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_fastchat_cancel",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You are repeating chats too fast! Please <#EF4444><bold>STOP</bold></#EF4444>!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_firewall",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You are blacklisted from this server!</#F87171>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_nickname",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Your nickname was detected as a bot!</#F87171> <#64748B>(</#64748B><#FB7185>{0}</#FB7185><#64748B>)</#64748B>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_password",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Use another password!</#F87171> <#64748B>(</#64748B><#FB7185>{0}</#FB7185><#64748B>)</#64748B>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_ratelimit",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You are connecting too fast!</#F87171> <#64748B>(</#64748B><#FB7185>{0}</#FB7185><#64748B>)</#64748B>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_reconnect_reconnect",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#F87171>Reconnect <#FB7185>{0}</#FB7185> more times</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_reconnect_ping",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#F87171>Refresh server list <#FB7185>{0}</#FB7185> more times</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_reconnect_message",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n{0}\n{1}\n\n<#94A3B8>(Do it slowly)\n\nError? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_country",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Your country <#FB7185>{0}</#FB7185> is blacklisted!</#F87171>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_proxy",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You are using a Proxy/VPN!</#F87171>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_lockdown",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Server locked. Wait a minute to join!</#F87171>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_stats",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>•</#64748B> <#F1F5F9><bold>Antibot Stats</bold></#F1F5F9>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n <#FF4D4D>■</#FF4D4D> <#F1F5F9>Total Pings</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}</#F87171>\n <#FF4D4D>■</#FF4D4D> <#F1F5F9>Total Connections</#F1F5F9><#64748B>:</#64748B> <#F87171>{1}</#F87171>\n\n <#FF4D4D>■</#FF4D4D> <#F1F5F9>Current Pings</#F1F5F9><#64748B>:</#64748B> <#FB7185>{2}/s</#FB7185>\n <#FF4D4D>■</#FF4D4D> <#F1F5F9>Current Connections</#F1F5F9><#64748B>:</#64748B> <#FB7185>{3}/s</#FB7185>\n\n <#FF4D4D>■</#FF4D4D> <#F1F5F9>Total Firewalled</#F1F5F9><#64748B>:</#64748B> <#F87171>{4}</#F87171>\n <#FF4D4D>■</#FF4D4D> <#F1F5F9>Current Firewalled</#F1F5F9><#64748B>:</#64748B> <#FB7185>{5}/s</#FB7185>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_stats_actionbar",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Pings</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}/s</#F87171> <#64748B>|</#64748B> <#F1F5F9>Connections</#F1F5F9><#64748B>:</#64748B> <#F87171>{1}/s</#F87171> <#64748B>|</#64748B> <#F1F5F9>Firewalled</#F1F5F9><#64748B>:</#64748B> <#FB7185>{2}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_stats_check_header",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#F1F5F9><bold>Blocks by Check</bold></#F1F5F9><#64748B>:</#64748B>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_stats_check_entry",
+        "type": "MINIMESSAGE",
+        "defaultValue": "  <#FF4D4D>•</#FF4D4D> <#F1F5F9>{0}</#F1F5F9><#64748B>:</#64748B> <#FB7185>{1}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_check_in_progress",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#FF4D4D><bold>Checking...</bold></#FF4D4D>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_check_completed",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#EF4444><bold>✔</bold></#EF4444> <#F1F5F9><bold>Passed!</bold></#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_enter_captcha",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#EF4444><bold>Enter Captcha</bold></#EF4444>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_wrong_captcha",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Wrong captcha!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_wait_verification",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Verification in progress...</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_enter_number",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Please write the captcha number.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_verification_passed",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Verified!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_kick",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You failed the limbo check!</#F87171>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_high_latency",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You failed the limbo check!</#F87171> <#64748B>(</#64748B><#FB7185>Latency</#FB7185><#64748B>)</#64748B>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_too_big_packet",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You failed the limbo check!</#F87171> <#64748B>(</#64748B><#FB7185>Big Packet</#FB7185><#64748B>)</#64748B>\n\n<#94A3B8>Error? Contact us on <#F87171>discord.gg/gF36AT3</#F87171></#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_requires_ping",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Refresh the server list.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_limbo_too_many_checks",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>Too many checks. Wait 1 minute.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_notify_blocked_single",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Blocked</#F87171><#64748B>:</#64748B> <#F1F5F9>{0}</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "antibot_notify_blocked_multiple",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Blocked</#F87171><#64748B>:</#64748B> <#F1F5F9>{0} players</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_help",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/flamecord firewall <add|remove|list|info|clear> [ip]</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_add",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>The IP <#F87171>{0}</#F87171> was added to the firewall!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_remove",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>The IP <#FB7185>{0}</#FB7185> was removed from the firewall!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_list_header",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>•</#64748B> <#F1F5F9>Firewalled IPs</#F1F5F9> <#64748B>(</#64748B><#F87171>{0}</#F87171><#64748B>)</#64748B>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_list_entry",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#FB7185>{0}</#FB7185> <#64748B>-</#64748B> <#94A3B8>{1}</#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_list_empty",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>No IPs are currently firewalled.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_info",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>IP <#FB7185>{0}</#FB7185> is firewalled</#F1F5F9> <#64748B>(</#64748B><#F87171>{1}</#F87171><#64748B>)</#64748B>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_not_found",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>The IP <#FB7185>{0}</#FB7185> is not firewalled.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_firewall_cleared",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Cleared <#F87171>{0}</#F87171> firewalled IPs.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_accounts_help",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/flamecord accounts <add/remove/clear> <ip> [name]</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_accounts_add",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Nickname <#F87171>{0}</#F87171> has been added to the account with IP <#FB7185>{1}</#FB7185>.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_accounts_remove",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Nickname <#F87171>{0}</#F87171> has been removed from the account with IP <#FB7185>{1}</#FB7185>.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_accounts_clear",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>All nicknames have been cleared from the account with IP <#FB7185>{0}</#FB7185>.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_whitelist_usage",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/flamecord whitelist <add|remove> <ip|name></#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_whitelist_invalid",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Invalid format! Use a valid IP address or Minecraft nickname.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_whitelist_add",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Successfully added <#F87171>{0}</#F87171> to the persistent user whitelist.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_whitelist_remove",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Successfully removed <#FB7185>{0}</#FB7185> from the persistent user whitelist.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_started",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Lockdown started!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_stopped",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#FB7185>Lockdown stopped!</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_cleared",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Lockdown whitelist cleared!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_remaining",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Remaining time</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_enabled",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#F1F5F9>Lockdown Enabled</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_log",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#F1F5F9>Lockdown Log</#F1F5F9><#64748B>:</#64748B> <#FB7185>{0}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_period",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#F1F5F9>Lockdown Period</#F1F5F9><#64748B>:</#64748B> <#FB7185>{0}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_period_limit",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#F1F5F9>Lockdown Period Limit</#F1F5F9><#64748B>:</#64748B> <#FB7185>{0}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_duration",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#F1F5F9>Lockdown Duration</#F1F5F9><#64748B>:</#64748B> <#FB7185>{0}</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_count",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#F1F5F9>Count in Current Period</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_subcommands_header",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>•</#64748B> <#F1F5F9><bold>Lockdown Subcommands</bold></#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_subcommand_start",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#FB7185>/flamecord lockdown start</#FB7185> <#64748B>-</#64748B> <#F1F5F9>Start lockdown</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_subcommand_stop",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#FB7185>/flamecord lockdown stop</#FB7185> <#64748B>-</#64748B> <#F1F5F9>Stop lockdown</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lockdown_subcommand_clear",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#FB7185>/flamecord lockdown clear</#FB7185> <#64748B>-</#64748B> <#F1F5F9>Clear whitelist</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bplugins_nopermission",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You don't have permission to do this!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bplugins_separator",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#64748B>, </#64748B><#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bplugins_header",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Plugins</#F1F5F9> <#64748B>(</#64748B><#F87171>{0}</#F87171><#64748B>):</#64748B> <#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bip_nopermission",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You don't have permission to do this!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bip_offline",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>The player is not online!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bip_usage",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/bip <player></#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bip",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>•</#64748B> <#F1F5F9>Player Info</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}</#F87171>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>UUID</#F1F5F9><#64748B>:</#64748B> <#FB7185>{1}</#FB7185>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>IP</#F1F5F9><#64748B>:</#64748B> <#FB7185>{2}</#FB7185>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>Ping</#F1F5F9><#64748B>:</#64748B> <#FB7185>{3}ms</#FB7185>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>Locale</#F1F5F9><#64748B>:</#64748B> <#FB7185>{4}</#FB7185>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>View Distance</#F1F5F9><#64748B>:</#64748B> <#FB7185>{5}</#FB7185>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>Current Server</#F1F5F9><#64748B>:</#64748B> <#FB7185>{6}</#FB7185>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bkick_nopermission",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You don't have permission to use this command!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bkick_default",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient>\n\n<#F87171>You have been kicked from the server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bkick_notfound",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Player not found or is not currently connected.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bkick_usage",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/bkick <player> [reason]</#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_bkick",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>{0}</#F87171> <#F1F5F9>has been kicked from the server.</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "command_list_format",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9><bold>Servers</bold></#F1F5F9><#64748B>:</#64748B>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_not_from_console",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>This command cannot be used from the console.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_command_disabled",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>The lobby command is disabled.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_balancer_disabled",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Balancer is currently disabled.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_no_fallback_configured",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>There is no fallback server configured.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_already_connected",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You are already connected to the fallback server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_command_blacklisted",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You cannot use the lobby command from this server.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_no_servers_available",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>No available servers to connect to.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_connecting",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Connecting you to the best available lobby...</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_lobby_connection_failed",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Failed to connect to the server. Please try again later.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_nopermission",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>You don't have permission to use this command!</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_help",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n<gradient:#FF416C:#DC2626><bold>FLAMECORD</bold></gradient> <#64748B>•</#64748B> <#F1F5F9><bold>SERVER MANAGER</bold></#F1F5F9>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager gui</#FB7185> <#64748B>-</#64748B> <#F1F5F9>Open Server Manager GUI</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager add <name> <ip> <port> <mode> [motd]</#FB7185> <#64748B>-</#64748B> <#F1F5F9>Add server</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager add <name> <ip:port> <mode> [motd]</#FB7185> <#64748B>-</#64748B> <#F1F5F9>Add server</#F1F5F9>\n<#94A3B8>Modes: NONE, LEGACY, BUNGEEGUARD, MODERN</#94A3B8>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager remove <name></#FB7185> <#64748B>-</#64748B> <#F1F5F9>Remove a server</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager setaddress <name> <ip> <port></#FB7185> <#64748B>-</#64748B> <#F1F5F9>Update server address</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager motd <name> <motd></#FB7185> <#64748B>-</#64748B> <#F1F5F9>Set server MOTD</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager restricted <name> <true|false></#FB7185> <#64748B>-</#64748B> <#F1F5F9>Toggle restricted mode</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager info <name></#FB7185> <#64748B>-</#64748B> <#F1F5F9>Show server details</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager list</#FB7185> <#64748B>-</#64748B> <#F1F5F9>List all servers</#F1F5F9>\n <#FF4D4D>»</#FF4D4D> <#FB7185>/servermanager logs [page]</#FB7185> <#64748B>-</#64748B> <#F1F5F9>View action logs</#F1F5F9>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_player_only_gui",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>The visual GUI can only be opened ingame. Showing server list instead.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_invalid_name",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Invalid server name</#F87171> <#64748B>(</#64748B><#FB7185>{0}</#FB7185><#64748B>)</#64748B><#F87171>. Avoid spaces, dots, or slashes.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_invalid_address",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Invalid IP or port! Use <#FB7185><ip> <port></#FB7185> or <#FB7185><ip:port></#FB7185></#F87171> <#64748B>(</#64748B><#FB7185>1-65535</#FB7185><#64748B>)</#64748B><#F87171>.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_already_exists",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Server <#FB7185>{0}</#FB7185> already exists! Use <#FB7185>/servermanager setaddress</#FB7185> or <#FB7185>remove</#FB7185>.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_not_found",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Server <#FB7185>{0}</#FB7185> was not found.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_added",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Added server <#EF4444><bold>{0}</bold></#EF4444></#F1F5F9> <#64748B>(</#64748B><#FB7185>{1}</#FB7185><#64748B>)</#64748B> <#F1F5F9>and saved to config.yml!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_removed",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Removed server <#F87171>{0}</#F87171> and saved to config.yml!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_updated",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Updated server <#EF4444><bold>{0}</bold></#EF4444> address to <#FB7185>{1}</#FB7185>!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_motd_updated",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Updated MOTD of <#EF4444><bold>{0}</bold></#EF4444> to {1}!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_restricted_updated",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Updated restricted mode of <#EF4444><bold>{0}</bold></#EF4444> to <#FB7185>{1}</#FB7185>!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_slashserver_updated",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Updated slash-server command of <#EF4444><bold>{0}</bold></#EF4444> to <#FB7185>{1}</#FB7185>!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_slashserver_usage",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/servermanager slashserver <name> <true|false></#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_forwarding_updated",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F1F5F9>Updated forwarding mode of <#EF4444><bold>{0}</bold></#EF4444> to <#FB7185>{1}</#FB7185>!</#F1F5F9>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_restricted_usage",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/servermanager restricted <name> <true|false></#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_motd_usage",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>Usage</#F87171><#64748B>:</#64748B> <#FB7185>/servermanager motd <name> <motd></#FB7185>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_info",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>•</#64748B> <#F1F5F9>Server Info</#F1F5F9><#64748B>:</#64748B> <#F87171>{0}</#F87171>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>Address</#F1F5F9><#64748B>:</#64748B> <#FB7185>{1}</#FB7185>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>Players</#F1F5F9><#64748B>:</#64748B> <#FB7185>{2}</#FB7185>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>Restricted</#F1F5F9><#64748B>:</#64748B> <#FB7185>{3}</#FB7185>\n <#FF4D4D>»</#FF4D4D> <#F1F5F9>MOTD</#F1F5F9><#64748B>:</#64748B> <#F1F5F9>{4}</#F1F5F9>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_list_header",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>•</#64748B> <#F1F5F9>Configured Servers</#F1F5F9> <#64748B>(</#64748B><#F87171>{0}</#F87171><#64748B>)</#64748B>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_list_entry",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#EF4444><bold>{0}</bold></#EF4444> <#64748B>-</#64748B> <#FB7185>{1}</#FB7185> <#64748B>(</#64748B><#F1F5F9>{2} players</#F1F5F9><#64748B>)</#64748B>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_list_empty",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>No servers configured.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_logs_header",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>\n<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>•</#64748B> <#F1F5F9>Action Logs</#F1F5F9> <#64748B>(</#64748B><#F87171>Page {0}/{1}</#F87171><#64748B>,</#64748B> <#FB7185>{2} total</#FB7185><#64748B>)</#64748B>\n<#475569><strikethrough>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</strikethrough></#475569>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_logs_entry",
+        "type": "MINIMESSAGE",
+        "defaultValue": " <#FF4D4D>»</#FF4D4D> <#94A3B8>[{0}]</#94A3B8> <#EF4444><bold>{1}</bold></#EF4444> <#64748B>•</#64748B> <#FB7185>{2}</#FB7185> <#64748B>(</#64748B>{3}<#64748B>)</#64748B> <#F1F5F9>-> {4}</#F1F5F9> <#64748B>|</#64748B> <#94A3B8>{5}</#94A3B8>",
+        "restartRequired": false,
+        "readOnly": false
+      },
+      {
+        "key": "flamecord_servermanager_logs_empty",
+        "type": "MINIMESSAGE",
+        "defaultValue": "<gradient:#FF416C:#DC2626><bold>FlameCord</bold></gradient> <#64748B>»</#64748B> <#F87171>No action logs recorded yet.</#F87171>",
+        "restartRequired": false,
+        "readOnly": false
+      }
+    ]
+  },
+  "commands": [
+    {
+      "name": "flamecord",
+      "aliases": [],
+      "permission": null,
+      "module": "core",
+      "subcommands": [
+        "help",
+        "reload",
+        "stats",
+        "settings",
+        "whitelist",
+        "firewall",
+        "accounts",
+        "lockdown"
+      ]
+    },
+    {
+      "name": "servermanager",
+      "aliases": [
+        "sm",
+        "srvmanager"
+      ],
+      "permission": "flamecord.servermanager",
+      "module": "core",
+      "subcommands": [
+        "gui",
+        "add",
+        "remove",
+        "setaddress",
+        "motd",
+        "restricted",
+        "info",
+        "list",
+        "logs",
+        "help"
+      ]
+    },
+    {
+      "name": "bplugins",
+      "aliases": [],
+      "permission": "flamecord.bplugins",
+      "module": "core",
+      "subcommands": []
+    },
+    {
+      "name": "bip",
+      "aliases": [],
+      "permission": "flamecord.bip",
+      "module": "core",
+      "subcommands": []
+    },
+    {
+      "name": "bkick",
+      "aliases": [],
+      "permission": "flamecord.bkick",
+      "module": "core",
+      "subcommands": []
+    },
+    {
+      "name": "lobby",
+      "aliases": [
+        "hub"
+      ],
+      "permission": null,
+      "module": "balancer (flamecord.yml)",
+      "subcommands": []
+    },
+    {
+      "name": "bungee",
+      "aliases": [],
+      "permission": null,
+      "module": "core",
+      "subcommands": []
+    },
+    {
+      "name": "end",
+      "aliases": [],
+      "permission": "bungeecord.command.end",
+      "module": "core",
+      "subcommands": []
+    },
+    {
+      "name": "ip",
+      "aliases": [],
+      "permission": "bungeecord.command.ip",
+      "module": "modules.yml (ip.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "perms",
+      "aliases": [],
+      "permission": "bungeecord.command.perms",
+      "module": "modules.yml (perms.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "greload",
+      "aliases": [],
+      "permission": "bungeecord.command.reload",
+      "module": "modules.yml (reload.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "alert",
+      "aliases": [],
+      "permission": "bungeecord.command.alert",
+      "module": "modules.yml (alert.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "alertraw",
+      "aliases": [],
+      "permission": "bungeecord.command.alertraw",
+      "module": "modules.yml (alert.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "find",
+      "aliases": [],
+      "permission": "bungeecord.command.find",
+      "module": "modules.yml (find.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "glist",
+      "aliases": [],
+      "permission": "bungeecord.command.list",
+      "module": "modules.yml (list.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "send",
+      "aliases": [],
+      "permission": "bungeecord.command.send",
+      "module": "modules.yml (send.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "server",
+      "aliases": [],
+      "permission": "bungeecord.command.server",
+      "module": "modules.yml (server.enabled)",
+      "subcommands": []
+    },
+    {
+      "name": "gkick",
+      "aliases": [],
+      "permission": "bungeecord.command.kick",
+      "module": "module/cmd-kick",
+      "subcommands": []
+    }
+  ],
+  "permissions": [
+    "flamecord.reload",
+    "flamecord.stats",
+    "flamecord.whitelist",
+    "flamecord.firewall",
+    "flamecord.accounts",
+    "flamecord.lockdown",
+    "flamecord.servermanager",
+    "flamecord.settings",
+    "flamecord.settings.view",
+    "flamecord.settings.edit",
+    "flamecord.settings.reload",
+    "flamecord.settings.reset",
+    "flamecord.settings.file.*",
+    "flamecord.settings.file.<filename>",
+    "flamecord.bplugins",
+    "flamecord.bip",
+    "flamecord.bkick",
+    "bungeecord.command.end",
+    "bungeecord.command.ip",
+    "bungeecord.command.perms",
+    "bungeecord.command.reload",
+    "bungeecord.command.alert",
+    "bungeecord.command.alertraw",
+    "bungeecord.command.find",
+    "bungeecord.command.list",
+    "bungeecord.command.send",
+    "bungeecord.command.server",
+    "bungeecord.command.kick"
+  ]
+}

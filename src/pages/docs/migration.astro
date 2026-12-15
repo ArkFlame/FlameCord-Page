@@ -1,0 +1,47 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'auto-migration', text: 'Automatic Config Migration to 3.0' },
+  { depth: 2, slug: 'backups', text: 'Automatic Backups Created' },
+  { depth: 2, slug: 'forwarding-upgrade', text: 'Upgrading Forwarding Mode' },
+  { depth: 2, slug: 'minimessage-migration', text: 'Legacy Color Code Migration' },
+];
+
+const forwardingUpgrade = `forwarding:
+  default-mode: MODERN
+  default-secret-file: forwarding.secret`;
+---
+
+<DocsLayout
+  title="Migration (FlameCord 2.x to 3.0.0)"
+  description="How FlameCord 3.0.0 automatically migrates your 2.x configurations, creates safe backups, and upgrades forwarding and MiniMessage formatting."
+  headings={headings}
+>
+  <h2 id="auto-migration">Automatic Config Migration to 3.0</h2>
+  <p>When you replace your 2.x JAR with FlameCord 3.0.0, FlameCord automatically detects legacy configurations and upgrades them to <code>config-version: 3.0</code> across:</p>
+  <ul>
+    <li><code>config.yml</code></li>
+    <li><code>waterfall.yml</code></li>
+    <li><code>flamecord.yml</code></li>
+    <li><code>modules.yml</code></li>
+    <li><code>messages.yml</code></li>
+  </ul>
+  <p>Every migration event is also logged in <code>.flamecord/servermanager-actions.log</code> as a <code>CONFIG_MIGRATE</code> entry.</p>
+
+  <h2 id="backups">Automatic Backups Created</h2>
+  <p>Before modifying any file during migration, FlameCord creates safety backups in the same directory:</p>
+  <ul>
+    <li><code>&lt;file&gt;.pre-3.0.bak</code> — Created before upgrading schema to <code>config-version: 3.0</code>.</li>
+    <li><code>&lt;file&gt;.pre-minimessage.bak</code> — Created before converting legacy <code>&amp;</code>/<code>§</code>/<code>&amp;#RRGGBB</code> color codes to MiniMessage tags.</li>
+    <li><code>config.yml.pre-forwarding.bak</code> — Created when migrating legacy <code>ip_forward</code> settings to <code>forwarding.default-mode</code>.</li>
+  </ul>
+
+  <h2 id="forwarding-upgrade">Upgrading Forwarding Mode</h2>
+  <p>If your 2.x <code>config.yml</code> had <code>ip_forward: true</code>, FlameCord 3.0.0 sets <code>forwarding.default-mode: LEGACY</code> automatically so your existing backends keep working immediately. To switch to Velocity Modern Forwarding, update <code>config.yml</code> to <code>MODERN</code> and copy <code>forwarding.secret</code> to your Paper/Purpur backends:</p>
+  <CodeBlock code={forwardingUpgrade} lang="yaml" filename="config.yml" />
+
+  <h2 id="minimessage-migration">Legacy Color Code Migration</h2>
+  <p><code>MiniMessageManager.migrateLegacy()</code> converts legacy <code>&amp;a</code>, <code>§c</code>, and <code>&amp;#RRGGBB</code> hex codes in <code>messages.yml</code> and <code>flamecord.yml</code> MOTDs into valid MiniMessage tags idempotently. Pre-1.16 clients continue to receive downsampled legacy colors automatically.</p>
+</DocsLayout>

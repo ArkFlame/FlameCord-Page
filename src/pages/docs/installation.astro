@@ -1,0 +1,45 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import { SITE } from '@/data/site';
+
+const headings = [
+  { depth: 2, slug: 'requirements', text: 'System Requirements' },
+  { depth: 2, slug: 'download', text: 'Download FlameCord' },
+  { depth: 2, slug: 'start-script', text: 'Start Script' },
+  { depth: 2, slug: 'firewall-notes', text: 'Linux Firewall (ipset) Requirements' },
+];
+
+const startSh = `#!/usr/bin/env bash
+java -Xms512M -Xmx512M -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -jar FlameCord.jar`;
+
+const startBat = `@echo off
+java -Xms512M -Xmx512M -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -jar FlameCord.jar
+pause`;
+---
+
+<DocsLayout
+  title="Installation"
+  description="Install FlameCord 3.0.0 on Linux or Windows with Java 8 through Java 25+."
+  headings={headings}
+>
+  <h2 id="requirements">System Requirements</h2>
+  <ul>
+    <li><strong>Java:</strong> Java 8 through Java 25+ (FlameCord 3.0.0 is compiled to Java 8 bytecode for universal JVM compatibility).</li>
+    <li><strong>Minecraft Clients:</strong> Supports <code>1.7.x</code> through <code>26.x</code> (protocol versions <code>4</code> to <code>777</code>).</li>
+    <li><strong>Memory:</strong> 512 MB RAM minimum for small/medium networks; 1–2 GB for large networks with heavy proxy plugins.</li>
+    <li><strong>Operating System:</strong> Linux (recommended for native Epoll, io_uring, TCP Fast Open, and <code>ipset</code> firewalling) or Windows / macOS.</li>
+  </ul>
+
+  <h2 id="download">Download FlameCord</h2>
+  <p>Download the latest <code>FlameCord.jar</code> from the official <a href={SITE.links.download} target="_blank" rel="noopener noreferrer">BuiltByBit resource page</a> (use code <code>{SITE.discountCode}</code> for 10% off) and place it inside a dedicated directory (e.g., <code>/opt/flamecord/</code>).</p>
+
+  <h2 id="start-script">Start Script</h2>
+  <p>Create a startup script in the same directory as <code>FlameCord.jar</code>:</p>
+  <CodeBlock code={startSh} lang="bash" filename="start.sh" />
+  <CodeBlock code={startBat} lang="bat" filename="start.bat" />
+
+  <h2 id="firewall-notes">Linux Firewall (ipset) Requirements</h2>
+  <p>If you run on Linux and enable <code>antibot.firewall.ipset: true</code> (enabled by default), ensure the <code>ipset</code> and <code>iptables</code> packages are installed and the proxy process has permission to manage <code>ipset</code>/<code>iptables</code> rules (or disable <code>antibot.firewall.ipset</code> if running unprivileged in Docker/shared hosting).</p>
+  <CodeBlock code="sudo apt-get update && sudo apt-get install -y ipset iptables" lang="bash" filename="Debian / Ubuntu" />
+</DocsLayout>

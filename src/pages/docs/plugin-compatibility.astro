@@ -1,0 +1,36 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+
+const headings = [
+  { depth: 2, slug: 'viaversion', text: 'ViaVersion / ViaBackwards / ViaRewind' },
+  { depth: 2, slug: 'geyser', text: 'Geyser & Floodgate' },
+  { depth: 2, slug: 'other-plugins', text: 'AuthMeBungee, LuckPerms & Packet Plugins' },
+];
+---
+
+<DocsLayout
+  title="Plugin Compatibility"
+  description="Best practices for ViaVersion, Geyser, Floodgate, AuthMeBungee, LuckPerms, and proxy plugins on FlameCord 3.0.0."
+  headings={headings}
+>
+  <h2 id="viaversion">ViaVersion / ViaBackwards / ViaRewind</h2>
+  <div class="callout callout-warning">
+    <div class="callout-title">Install ViaVersion on Backends Only</div>
+    <p style="margin:0;">Never place ViaVersion, ViaBackwards, or ViaRewind in FlameCord's <code>plugins/</code> folder. Install them on your backend Spigot/Paper/Purpur servers so packet translation scales across backends.</p>
+  </div>
+
+  <h2 id="geyser">Geyser &amp; Floodgate</h2>
+  <p>FlameCord includes native Bedrock compatibility:</p>
+  <ul>
+    <li><code>antibot.reconnect.geyser-bypass: true</code> — Bypasses reconnect challenges for Geyser players.</li>
+    <li><code>antibot.limbo</code> — Includes Geyser bypass support so Bedrock clients are not trapped in map CAPTCHAs.</li>
+    <li>If you use Bedrock username prefixes with spaces or special characters, set <code>allow-invalid-names: true</code> in <code>flamecord.yml</code>.</li>
+  </ul>
+
+  <h2 id="other-plugins">AuthMeBungee, LuckPerms &amp; Packet Plugins</h2>
+  <ul>
+    <li><strong>Supported:</strong> LuckPermsBungee, AuthMeBungee, BungeeGuard, SkinsRestorer, and standard BungeeCord API plugins.</li>
+    <li><strong>Redundant AntiBot Plugins:</strong> Remove third-party proxy AntiBot plugins, as they conflict with FlameCord's 12-layer <code>CheckManager</code>.</li>
+    <li><strong>Chained Proxies (TCPShield):</strong> Set <code>chained-proxy-support: true</code> in <code>flamecord.yml</code> and enable <code>proxy_protocol: true</code> on your listener if using HAProxy/TCPShield.</li>
+  </ul>
+</DocsLayout>

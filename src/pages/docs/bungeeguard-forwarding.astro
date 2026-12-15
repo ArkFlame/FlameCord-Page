@@ -1,0 +1,34 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const headings = [
+  { depth: 2, slug: 'when-to-use', text: 'When to Use BungeeGuard' },
+  { depth: 2, slug: 'proxy-config', text: 'FlameCord Configuration' },
+  { depth: 2, slug: 'backend-config', text: 'Backend BungeeGuard Setup' },
+];
+
+const bgConfig = `forwarding:
+  default-mode: BUNGEEGUARD
+  default-secret-file: forwarding.secret`;
+
+const bgBackend = `allowed-tokens:
+  - "<paste contents of forwarding.secret>"`;
+---
+
+<DocsLayout
+  title="BungeeGuard Forwarding"
+  description="Configure BUNGEEGUARD token-authenticated forwarding in FlameCord 3.0.0."
+  headings={headings}
+>
+  <h2 id="when-to-use">When to Use BungeeGuard</h2>
+  <p>If your backend servers run Spigot or older Paper versions that do not support Velocity <code>MODERN</code> forwarding, <code>BUNGEEGUARD</code> mode appends a <code>bungeeguard-token</code> property containing your shared secret to the legacy handshake.</p>
+
+  <h2 id="proxy-config">FlameCord Configuration</h2>
+  <p>Set <code>forwarding.default-mode: BUNGEEGUARD</code> (or set it per server under <code>servers.&lt;name&gt;.forwarding.mode</code>). FlameCord reads the token from <code>forwarding.secret</code> (or your custom <code>secret-file</code>):</p>
+  <CodeBlock code={bgConfig} lang="yaml" filename="config.yml" />
+
+  <h2 id="backend-config">Backend BungeeGuard Setup</h2>
+  <p>Install the BungeeGuard plugin on your backend servers, enable <code>settings.bungeecord: true</code> in <code>spigot.yml</code>, and add the contents of <code>forwarding.secret</code> to <code>plugins/BungeeGuard/config.yml</code>:</p>
+  <CodeBlock code={bgBackend} lang="yaml" filename="plugins/BungeeGuard/config.yml" />
+</DocsLayout>
